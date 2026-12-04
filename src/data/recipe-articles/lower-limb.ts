@@ -193,7 +193,7 @@ export const lowerLimbArticles: Record<string, PatternArticle> = {
         paragraphs: [
           "A group comparison of overhead-squat patterns found less ankle dorsiflexion in people displaying inward knee movement. This makes available ankle movement worth considering alongside the knee path.",
           "Watch the heel and foot as the shin moves forward. Record whether heel contact changes, the arch lowers or the foot turns at the same point as the knee moves inward. These observations help you decide whether to examine ankle movement or foot control alongside the knee path.",
-          "The study also reported less navicular drop in the inward-knee-movement group. Describe the foot movement you actually see before linking the knee path to an arch-height explanation.",
+          "The study also reported a smaller drop in the foot’s inner arch under load in the inward-knee-movement group. Describe the foot movement you actually see before linking the knee path to an arch-height explanation.",
         ],
         evidence: ["kneeAnkle"],
       },
