@@ -191,9 +191,9 @@ export const lowerLimbArticles: Record<string, PatternArticle> = {
       {
         heading: "Follow the shin over the supporting foot",
         paragraphs: [
-          "A group comparison of overhead-squat patterns found less ankle dorsiflexion in people displaying medial knee displacement. This makes available ankle movement worth considering alongside the knee path.",
+          "A group comparison of overhead-squat patterns found less ankle dorsiflexion in people displaying inward knee movement. This makes available ankle movement worth considering alongside the knee path.",
           "Watch the heel and foot as the shin moves forward. Record whether heel contact changes, the arch lowers or the foot turns at the same point as the knee moves inward. These observations help you decide whether to examine ankle movement or foot control alongside the knee path.",
-          "The study also reported less navicular drop in the medial-displacement group. Describe the foot movement you actually see before linking the knee path to an arch-height explanation.",
+          "The study also reported less navicular drop in the inward-knee-movement group. Describe the foot movement you actually see before linking the knee path to an arch-height explanation.",
         ],
         evidence: ["kneeAnkle"],
       },
@@ -201,7 +201,7 @@ export const lowerLimbArticles: Record<string, PatternArticle> = {
         heading: "Follow the thigh and pelvis together",
         paragraphs: [
           "The thigh may move toward the midline or rotate inward while the pelvis shifts sideways. Watch whether these movements begin together and whether they repeat on the same side. Record pelvic movement and knee movement separately so you can compare them later.",
-          "Muscle-activity studies of medial knee displacement examine coordination during a particular squat. Electrical activity is not a strength test, so the visual pattern cannot be reduced to 'weak glutes' on that basis.",
+          "Muscle-activity studies of inward knee movement examine coordination during a particular squat. Electrical activity is not a strength test, so the visual pattern cannot be reduced to 'weak glutes' on that basis.",
         ],
         evidence: ["kneeActivation"],
       },
