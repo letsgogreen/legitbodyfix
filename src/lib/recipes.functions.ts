@@ -192,8 +192,23 @@ async function readPublishedRecipe(recipeSlug: string) {
       const { data: addedEntries } = await supabase.from("muscles")
         .select(RECIPE_MUSCLE_COLUMNS).eq("published", true)
         .in("name", additions.map((entry) => entry.name));
+      // The public atlas uses this bundled source, while CMS entries live in Supabase.
+      const { default: publicAtlas } = await import("../../public/assets/data/knowledge-base.json");
       for (const addition of additions) {
-        const entry = addedEntries?.find((candidate) => candidate.name.toLowerCase() === addition.name.toLowerCase());
+        let entry: RecipeMuscleEntry | undefined = addedEntries?.find((candidate) => candidate.name.toLowerCase() === addition.name.toLowerCase()) as RecipeMuscleEntry | undefined;
+        if (!entry && ["Extensor digitorum longus", "Tibialis posterior"].includes(addition.name)) {
+          const atlasEntry = publicAtlas.muscles.find((candidate) => candidate.published && candidate.title.toLowerCase() === addition.name.toLowerCase());
+          if (atlasEntry) {
+            entry = {
+              id: atlasEntry.id, name: atlasEntry.title, anatomical_group: atlasEntry.group,
+              published: true, origin: atlasEntry.origin, insertion: atlasEntry.insertion,
+              functions: [atlasEntry.actions], description: atlasEntry.actions,
+              image_url: atlasEntry.imageUrl, image_alt: atlasEntry.imageAlt,
+              image_credit: atlasEntry.imageCredit, image_source_url: atlasEntry.imageCreditUrl,
+              source_name: atlasEntry.sourceName, source_url: atlasEntry.sourceUrl,
+            };
+          }
+        }
         if (entry && !muscleDictionary.some((candidate) => candidate.id === entry.id)) {
           muscleDictionary.push(entry as unknown as RecipeMuscleEntry);
         }
