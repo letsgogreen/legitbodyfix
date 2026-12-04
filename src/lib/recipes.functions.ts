@@ -171,9 +171,21 @@ async function readPublishedRecipe(recipeSlug: string) {
       : { data: [], error: null };
     if (relatedResult.error) console.error("related recipe read failed:", relatedResult.error.message);
 
+    // The reviewed Valgus Knee source lists adductors, biceps femoris and TFL.
+    const excludedTightNames = recipeSlug === "valgus-knee-knee-collapsing-inward"
+      ? new Set(["fibularis longus", "fibularis brevis", "fibularis tertius"])
+      : new Set<string>();
+    const contentBlocks = normalizeRecipeBlocks(data.content_blocks).filter((block) =>
+      block.type !== "toggle" || block.muscleRole === "weak" ||
+      !excludedTightNames.has(block.title.trim().toLowerCase()),
+    );
+    muscles = muscles.filter((muscle) => muscle.role !== "tight" ||
+      !excludedTightNames.has(muscle.name.trim().toLowerCase()));
+
     return {
       ...rest,
       slug,
+      content_blocks: contentBlocks,
       relatedRecipes: selectPatternConnections(recipeSlug, relatedResult.data ?? []),
       muscleDictionary: (dictionaryResult.data ?? []) as unknown as RecipeMuscleEntry[],
       tight: muscles.filter((m) => m.role === "tight"),
