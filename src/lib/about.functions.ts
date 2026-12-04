@@ -20,6 +20,9 @@ export const getAboutCopy = createServerFn({ method: "GET" }).handler(async (): 
 
   const copy = { ...aboutCopyDefaults } as AboutCopy;
   for (const item of data ?? []) {
+    // Upgrade only the previous shipped hero copy; retain custom CMS edits.
+    if (item.key === "about_title" && item.value === "Movement education with a clear progression.") continue;
+    if (item.key === "about_intro" && item.value === "LegitBodyFix turns anatomy, movement patterns, and practical exercise progressions into focused resources you can revisit at your own pace.") continue;
     if (item.key in copy) copy[item.key as AboutCopyKey] = item.value;
   }
   return copy;

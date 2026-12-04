@@ -22,7 +22,7 @@ function AboutPage() {
       <section className="border-b border-border">
         <div className="mx-auto max-w-5xl px-5 py-16 lg:px-8 lg:py-24">
           <p className="font-mono text-xs font-bold uppercase tracking-[.18em] text-muted-foreground">{copy.about_eyebrow}</p>
-          <h1 className="mt-5 max-w-4xl break-words text-4xl font-black uppercase leading-[.92] tracking-[-.04em] sm:text-7xl">{copy.about_title}</h1>
+          <h1 className="mt-5 max-w-3xl break-words text-4xl font-extrabold leading-[1.06] tracking-[-.03em] sm:text-6xl">{copy.about_title}</h1>
           <p className="mt-7 max-w-3xl text-lg leading-8 text-muted-foreground">{copy.about_intro}</p>
         </div>
       </section>
@@ -34,8 +34,8 @@ function AboutPage() {
             </h2>
             <div className="mt-6 space-y-5 text-lg leading-8 text-muted-foreground">
               <p>
-                When I check a car’s suspension, I want to know when something feels off.
-                Is it over a bump, around a corner, or under braking? That detail tells me
+                When we check a car’s suspension, we would want to know when something feels off.
+                Is it over a bump, around a corner, or under braking? That detail tells us
                 more about where to look than a quick glance at the car in the driveway.
               </p>
               <p>

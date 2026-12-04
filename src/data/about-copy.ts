@@ -1,7 +1,7 @@
 export const aboutCopyDefaults = {
   about_eyebrow: "About us",
-  about_title: "Movement education with a clear progression.",
-  about_intro: "LegitBodyFix turns anatomy, movement patterns, and practical exercise progressions into focused resources you can revisit at your own pace.",
+  about_title: "Learn to understand the body you train.",
+  about_intro: "You can follow a workout without understanding why one movement feels restricted or why another muscle keeps taking over. I built LegitBodyFix to make those questions easier to explore—and connect that understanding with something you can practice.",
   about_method_title: "How the material is built",
   about_method_body: "Resources connect a movement goal with relevant anatomy, a practical starting point, and a progression back to daily activity or training.",
   about_scope_title: "Scope",
