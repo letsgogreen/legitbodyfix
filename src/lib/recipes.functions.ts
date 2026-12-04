@@ -182,12 +182,35 @@ async function readPublishedRecipe(recipeSlug: string) {
     muscles = muscles.filter((muscle) => muscle.role !== "tight" ||
       !excludedTightNames.has(muscle.name.trim().toLowerCase()));
 
+    const muscleDictionary = (dictionaryResult.data ?? []) as unknown as RecipeMuscleEntry[];
+    if (recipeSlug === "valgus-knee-knee-collapsing-inward") {
+      const { data: edl } = await supabase.from("muscles")
+        .select(RECIPE_MUSCLE_COLUMNS).eq("published", true)
+        .eq("name", "Extensor digitorum longus").maybeSingle();
+      if (edl && !muscleDictionary.some((entry) => entry.id === edl.id)) {
+        muscleDictionary.push(edl as unknown as RecipeMuscleEntry);
+      }
+      if (!muscles.some((entry) => entry.role === "tight" && entry.name.toLowerCase() === "extensor digitorum longus")) {
+        muscles.push({ id: edl?.id ?? "extensor-digitorum-longus", name: "Extensor digitorum longus", group: edl?.anatomical_group ?? "Anterior lower leg", role: "tight", available: Boolean(edl) });
+      }
+      if (!contentBlocks.some((block) => block.type === "toggle" && block.title.toLowerCase() === "extensor digitorum longus")) {
+        const tightHeading = contentBlocks.findIndex((block) => block.type === "heading" && block.text.trim().toLowerCase() === "tight muscles");
+        if (tightHeading >= 0) {
+          contentBlocks.splice(tightHeading + 1, 0, {
+            id: "valgus-knee-edl", type: "toggle", title: "Extensor digitorum longus", muscleRole: "tight",
+            muscleIds: edl ? [edl.id] : [], text: "",
+            note: "A candidate to assess, rather than an assumed tight muscle. This muscle extends toes 2–5, assists ankle dorsiflexion and can assist eversion. When lifting the foot, observe whether toe extension and eversion accompany the movement. A toe-out position alone does not establish tightness or overactivity.",
+          });
+        }
+      }
+    }
+
     return {
       ...rest,
       slug,
       content_blocks: contentBlocks,
       relatedRecipes: selectPatternConnections(recipeSlug, relatedResult.data ?? []),
-      muscleDictionary: (dictionaryResult.data ?? []) as unknown as RecipeMuscleEntry[],
+      muscleDictionary,
       tight: muscles.filter((m) => m.role === "tight"),
       weak: muscles.filter((m) => m.role === "weak"),
     };
