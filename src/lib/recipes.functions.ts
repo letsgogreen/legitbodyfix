@@ -184,22 +184,34 @@ async function readPublishedRecipe(recipeSlug: string) {
 
     const muscleDictionary = (dictionaryResult.data ?? []) as unknown as RecipeMuscleEntry[];
     if (recipeSlug === "valgus-knee-knee-collapsing-inward") {
-      const { data: edl } = await supabase.from("muscles")
+      const additions = [
+        { name: "Extensor digitorum longus", role: "tight" as const, note: "A candidate to assess, rather than an assumed tight muscle. This muscle extends toes 2–5, assists ankle dorsiflexion and can assist eversion. When lifting the foot, observe whether toe extension and eversion accompany the movement. A toe-out position alone does not establish tightness or overactivity." },
+        { name: "Popliteus", role: "weak" as const, note: "Assess knee rotation control and stability; inward knee movement alone does not establish weakness of this muscle." },
+        { name: "Tibialis posterior", role: "weak" as const, note: "Supports the medial arch and assists foot inversion and plantarflexion. Assess its contribution when arch lowering or rearfoot eversion accompanies the knee movement; the visible pattern alone does not establish weakness." },
+      ];
+      const { data: addedEntries } = await supabase.from("muscles")
         .select(RECIPE_MUSCLE_COLUMNS).eq("published", true)
-        .eq("name", "Extensor digitorum longus").maybeSingle();
-      if (edl && !muscleDictionary.some((entry) => entry.id === edl.id)) {
-        muscleDictionary.push(edl as unknown as RecipeMuscleEntry);
-      }
-      if (!muscles.some((entry) => entry.role === "tight" && entry.name.toLowerCase() === "extensor digitorum longus")) {
-        muscles.push({ id: edl?.id ?? "extensor-digitorum-longus", name: "Extensor digitorum longus", group: edl?.anatomical_group ?? "Anterior lower leg", role: "tight", available: Boolean(edl) });
-      }
-      if (!contentBlocks.some((block) => block.type === "toggle" && block.title.toLowerCase() === "extensor digitorum longus")) {
-        const tightHeading = contentBlocks.findIndex((block) => block.type === "heading" && block.text.trim().toLowerCase() === "tight muscles");
-        if (tightHeading >= 0) {
-          contentBlocks.splice(tightHeading + 1, 0, {
-            id: "valgus-knee-edl", type: "toggle", title: "Extensor digitorum longus", muscleRole: "tight",
-            muscleIds: edl ? [edl.id] : [], text: "",
-            note: "A candidate to assess, rather than an assumed tight muscle. This muscle extends toes 2–5, assists ankle dorsiflexion and can assist eversion. When lifting the foot, observe whether toe extension and eversion accompany the movement. A toe-out position alone does not establish tightness or overactivity.",
+        .in("name", additions.map((entry) => entry.name));
+      for (const addition of additions) {
+        const entry = addedEntries?.find((candidate) => candidate.name.toLowerCase() === addition.name.toLowerCase());
+        if (entry && !muscleDictionary.some((candidate) => candidate.id === entry.id)) {
+          muscleDictionary.push(entry as unknown as RecipeMuscleEntry);
+        }
+        if (!muscles.some((candidate) => candidate.role === addition.role && candidate.name.toLowerCase() === addition.name.toLowerCase())) {
+          muscles.push({ id: entry?.id ?? addition.name.toLowerCase().replaceAll(" ", "-"), name: addition.name, group: entry?.anatomical_group ?? "Lower leg", role: addition.role, available: Boolean(entry) });
+        }
+        const existing = contentBlocks.find((block) => block.type === "toggle" && block.title.trim().toLowerCase() === addition.name.toLowerCase());
+        if (existing?.type === "toggle") {
+          existing.note = addition.note;
+          continue;
+        }
+        const heading = addition.role === "tight" ? "tight muscles" : "weakened muscles";
+        const headingIndex = contentBlocks.findIndex((block) => block.type === "heading" && block.text.trim().toLowerCase() === heading);
+        if (headingIndex >= 0) {
+          contentBlocks.splice(headingIndex + 1, 0, {
+            id: "valgus-knee-" + addition.name.toLowerCase().replaceAll(" ", "-"),
+            type: "toggle", title: addition.name, muscleRole: addition.role,
+            muscleIds: entry ? [entry.id] : [], text: "", note: addition.note,
           });
         }
       }
