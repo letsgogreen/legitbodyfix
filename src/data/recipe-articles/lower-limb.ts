@@ -204,6 +204,22 @@ export const lowerLimbArticles: Record<string, PatternArticle> = {
         ],
       },
       {
+        heading: "A practical sequence",
+        paragraphs: [
+          "The uploaded textbook example progresses from soft-tissue preparation and stretching to focused hip strengthening, then coordinated movement. Select and adapt the exercises to the person's movement, ability and response.",
+        ],
+        table: {
+          caption: "Preparation → mobility → strength → coordination",
+          columns: ["Phase", "What to work on", "Purpose"],
+          rows: [
+            ["Inhibit · Prepare", "Self-myofascial rolling for the adductor complex, short head of the biceps femoris, and tensor fasciae latae (TFL).", "Prepare the selected areas for the mobility work that follows."],
+            ["Lengthen · Mobilize", "Static stretching for the adductor complex, short head of the biceps femoris, and TFL.", "Work on the available movement of the selected tissues before strengthening."],
+            ["Activate · Strengthen", "Isolated strengthening for the gluteus maximus and gluteus medius.", "Develop hip strength and control before combining it with a whole-body task."],
+            ["Integrate · Coordinate", "Supported squat with a mini-band around the knees; wall jump.", "Practice coordinating the hips, knees and feet during a squat and, when appropriate, a jumping task."],
+          ],
+        },
+      },
+      {
         heading: "Choose the movement you want to improve",
         paragraphs: [
           "Choose the task in which the inward movement matters to the person: a step, a squat or a landing. Keep a record of the starting position, depth or step height, and the point at which the knee begins to move inward.",
