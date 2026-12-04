@@ -201,9 +201,7 @@ export const lowerLimbArticles: Record<string, PatternArticle> = {
         heading: "Follow the thigh and pelvis together",
         paragraphs: [
           "The thigh may move toward the midline or rotate inward while the pelvis shifts sideways. Watch whether these movements begin together and whether they repeat on the same side. Record pelvic movement and knee movement separately so you can compare them later.",
-          "Muscle-activity studies of inward knee movement examine coordination during a particular squat. Electrical activity is not a strength test, so the visual pattern cannot be reduced to 'weak glutes' on that basis.",
         ],
-        evidence: ["kneeActivation"],
       },
       {
         heading: "Choose the movement you want to improve",
