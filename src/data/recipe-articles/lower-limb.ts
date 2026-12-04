@@ -184,30 +184,32 @@ export const lowerLimbArticles: Record<string, PatternArticle> = {
   "valgus-knee-knee-collapsing-inward": {
     title: "When the knee moves inward, look above and below it",
     intro: [
-      "During a squat, step or landing, a knee may move inward relative to the supporting foot. The front view shows the combined outline of the thigh, knee, lower leg and foot. It does not isolate which segment moved first or identify a weak muscle.",
+      "You may notice a knee drifting inward as someone lowers onto one leg, steps down or lands. Start by watching when the knee moves relative to the supporting foot, then follow the thigh, pelvis and foot through the same repetition.",
+      "That sequence gives the muscle references a purpose: connect the visible movement to the joints and muscles involved, then choose what to examine more closely.",
     ],
     sections: [
       {
-        heading: "The ankle can be relevant without being the cause",
+        heading: "Follow the shin over the supporting foot",
         paragraphs: [
           "A group comparison of overhead-squat patterns found less ankle dorsiflexion in people displaying medial knee displacement. This makes available ankle movement worth considering alongside the knee path.",
-          "That study did not show that all inward-moving knees begin at the ankle. It also reported less navicular drop in the medial-displacement group, a reminder that a simple 'lower arch causes valgus' explanation does not fit every dataset.",
+          "Watch the heel and foot as the shin moves forward. Record whether heel contact changes, the arch lowers or the foot turns at the same point as the knee moves inward. These observations help you decide whether to examine ankle movement or foot control alongside the knee path.",
+          "The study also reported less navicular drop in the medial-displacement group. Describe the foot movement you actually see before linking the knee path to an arch-height explanation.",
         ],
         evidence: ["kneeAnkle"],
       },
       {
-        heading: "Hip and pelvic movement change the same outline",
+        heading: "Follow the thigh and pelvis together",
         paragraphs: [
-          "The thigh may move inward or rotate while the pelvis also shifts. These events can coexist with knee displacement, but they should be described separately. The asymmetric hip-shift recipe focuses on the pelvis; this one focuses on the knee relative to the foot.",
+          "The thigh may move toward the midline or rotate inward while the pelvis shifts sideways. Watch whether these movements begin together and whether they repeat on the same side. Record pelvic movement and knee movement separately so you can compare them later.",
           "Muscle-activity studies of medial knee displacement examine coordination during a particular squat. Electrical activity is not a strength test, so the visual pattern cannot be reduced to 'weak glutes' on that basis.",
         ],
         evidence: ["kneeActivation"],
       },
       {
-        heading: "Keep the task in the explanation",
+        heading: "Choose the movement you want to improve",
         paragraphs: [
-          "A two-leg squat, a single-leg step and a landing ask for different forms of control. A finding in one does not automatically describe how the person moves in the others.",
-          "The related foot-pronation and heel-rise recipes are included to separate accompanying changes in contact or ankle motion. Their presence in the library is not evidence that either caused the knee to move inward.",
+          "Choose the task in which the inward movement matters to the person: a step, a squat or a landing. Keep a record of the starting position, depth or step height, and the point at which the knee begins to move inward.",
+          "Use the same task when reviewing an exercise choice. Compare the knee path alongside foot contact, pelvic movement and the person's comfort. This makes it easier to describe what changed and decide what still needs attention.",
         ],
       },
     ],
