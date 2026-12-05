@@ -1,6 +1,167 @@
 {
   "conditions": [
     {
+      "id": "pes-cavus",
+      "pathway": "musculoskeletal-condition",
+      "conditionCategory": "Foot arch conditions",
+      "bodyRegion": "Ankle & foot",
+      "title": "High Arches (Pes Cavus)",
+      "joints": "Foot, ankle",
+      "tags": "High arches, pes cavus, 요족",
+      "tightMuscles": "",
+      "weakMuscles": "",
+      "screening": "Notice comfort in shoes, pressure along the outer foot, and recurring ankle instability. A photograph alone cannot establish the cause or flexibility of a high arch.",
+      "summary": "A high arch changes the shape of the foot’s support surface. The useful questions are whether it is comfortable, whether you load the outside of the foot, and whether the ankle feels stable.",
+      "sourceName": "AOFAS FootCareMD — Cavus Foot",
+      "sourceUrl": "https://www.footcaremd.org/foot-and-ankle-treatments/midfoot/cavus-foot-surgery/",
+      "relatedVideoIds": "",
+      "published": true,
+      "content_blocks": [
+        {
+          "id": "pes-cavus-h0",
+          "type": "heading",
+          "level": 2,
+          "text": "More than a high outline"
+        },
+        {
+          "id": "pes-cavus-p0",
+          "type": "paragraph",
+          "text": "Some high-arched feet also load the outside edge of the foot or have ankle weakness and tendon problems. The extent and cause vary; injury and nerve conditions are among the possible contributors."
+        },
+        {
+          "id": "pes-cavus-h1",
+          "type": "heading",
+          "level": 2,
+          "text": "Where to start"
+        },
+        {
+          "id": "pes-cavus-p1",
+          "type": "paragraph",
+          "text": "Footwear, orthoses, physical therapy, and activity adjustments may be considered before surgery. The choice depends on symptoms, alignment, and function—not on making every arch look the same."
+        },
+        {
+          "id": "pes-cavus-h2",
+          "type": "heading",
+          "level": 2,
+          "text": "When to get assessed"
+        },
+        {
+          "id": "pes-cavus-p2",
+          "type": "paragraph",
+          "text": "Seek assessment for pain, repeated ankle injuries, or difficulty walking. A new or progressively changing arch, especially with weakness or numbness, also deserves clinical assessment."
+        },
+        {
+          "id": "pes-cavus-h3",
+          "type": "heading",
+          "level": 2,
+          "text": "Related movement guides"
+        },
+        {
+          "id": "pes-cavus-p3",
+          "type": "paragraph",
+          "text": "A high arch is not the same as the heel lifting during a squat. Use the Heel Rise guide when heel contact changes; use the ankle sprain guide for recurring ankle injury concerns."
+        },
+        {
+          "id": "pes-cavus-link0",
+          "type": "button",
+          "label": "Explore Heel Rise",
+          "url": "/recipes/heel-rise"
+        },
+        {
+          "id": "pes-cavus-link1",
+          "type": "button",
+          "label": "Read about ankle sprain recovery",
+          "url": "/conditions/ankle-sprain-recovery"
+        }
+      ]
+    },
+    {
+      "id": "pes-planus",
+      "pathway": "musculoskeletal-condition",
+      "conditionCategory": "Foot arch conditions",
+      "bodyRegion": "Ankle & foot",
+      "title": "Flat Feet (Pes Planus)",
+      "joints": "Foot, ankle",
+      "tags": "Flat feet, pes planus, 편평족",
+      "tightMuscles": "",
+      "weakMuscles": "",
+      "screening": "Compare both feet and note pain, stiffness, weakness, balance, and whether the appearance is new. Arch height and movement-related pronation are different observations.",
+      "summary": "Flat feet have a low or absent inner arch during standing. Many are comfortable and do not need correction; symptoms and changes over time matter more than the outline alone.",
+      "sourceName": "NHS — Flat feet",
+      "sourceUrl": "https://www.nhs.uk/conditions/flat-feet/",
+      "relatedVideoIds": "",
+      "published": true,
+      "content_blocks": [
+        {
+          "id": "pes-planus-h0",
+          "type": "heading",
+          "level": 2,
+          "text": "A low arch is not automatically a problem"
+        },
+        {
+          "id": "pes-planus-p0",
+          "type": "paragraph",
+          "text": "Flat feet often cause no difficulties and need not prevent sport. A longstanding, comfortable low arch is different from a foot that has recently become painful or changed shape."
+        },
+        {
+          "id": "pes-planus-h1",
+          "type": "heading",
+          "level": 2,
+          "text": "Flat feet and pronation are different"
+        },
+        {
+          "id": "pes-planus-p1",
+          "type": "paragraph",
+          "text": "Flatfoot describes the arch’s shape under load. Pronation describes movement within the foot. The Foot Pronation recipe explores arch and heel movement; a low arch alone does not establish a particular muscle imbalance."
+        },
+        {
+          "id": "pes-planus-h2",
+          "type": "heading",
+          "level": 2,
+          "text": "What can help"
+        },
+        {
+          "id": "pes-planus-p2",
+          "type": "paragraph",
+          "text": "When symptoms interfere with activity, comfortable footwear, insoles, stretches, or exercises may help pain and stiffness. They are not a promise to permanently change the shape of the foot."
+        },
+        {
+          "id": "pes-planus-h3",
+          "type": "heading",
+          "level": 2,
+          "text": "When to get assessed"
+        },
+        {
+          "id": "pes-planus-p3",
+          "type": "paragraph",
+          "text": "Arrange an assessment if flat feet are painful, stiff, weak or numb, affect walking or balance, follow frequent foot or ankle injuries, appear newly, or affect only one foot."
+        },
+        {
+          "id": "pes-planus-h4",
+          "type": "heading",
+          "level": 2,
+          "text": "Related movement guides"
+        },
+        {
+          "id": "pes-planus-p4",
+          "type": "paragraph",
+          "text": "Explore Foot Pronation for changes in arch support during movement, and Feet Turn Out when the direction the foot points is also changing."
+        },
+        {
+          "id": "pes-planus-link0",
+          "type": "button",
+          "label": "Explore Foot Pronation",
+          "url": "/recipes/valgus-foot"
+        },
+        {
+          "id": "pes-planus-link1",
+          "type": "button",
+          "label": "Explore Feet Turn Out",
+          "url": "/recipes/feet-turn-out"
+        }
+      ]
+    },
+    {
       "id": "scapula-anterior-tilt",
       "pathway": "postural-movement",
       "postureCategory": "Shoulder & scapula",
