@@ -17,10 +17,12 @@ export function EmailLinkForm({
   signup = false,
   next = "/library",
   remember = false,
+  onPendingChange,
 }: {
   signup?: boolean;
   next?: string;
   remember?: boolean;
+  onPendingChange?: (pending: boolean) => void;
 }) {
   const [email, setEmail] = useState("");
   const [name, setName] = useState("");
@@ -29,6 +31,9 @@ export function EmailLinkForm({
   const [message, setMessage] = useState("");
   const [request, setRequest] = useState<MemberEmailRequest | null>(null);
   const [retryAt, setRetryAt] = useState(0);
+  useEffect(() => {
+    onPendingChange?.(request !== null);
+  }, [request, onPendingChange]);
   useEffect(() => {
     const saved = pendingMemberEmail(sessionStorage);
     if (saved) {

@@ -22,6 +22,7 @@ function LoginPage() {
   const { next, member_login } = Route.useSearch();
   const [busy, setBusy] = useState(false);
   const [remember, setRemember] = useState(false);
+  const [emailPending, setEmailPending] = useState(false);
   const [message, setMessage] = useState("");
 
   async function continueWithGoogle(credential: string, nonce: string) {
@@ -59,7 +60,7 @@ function LoginPage() {
         }
       />
       <AuthDivider />
-      <div className="mb-5">
+      {!emailPending && <div className="mb-5">
         <label className="flex cursor-pointer items-start gap-3 text-sm">
           <input
             type="checkbox"
@@ -75,8 +76,8 @@ function LoginPage() {
             </span>
           </span>
         </label>
-      </div>
-      <EmailLinkForm next={next} remember={remember} />
+      </div>}
+      <EmailLinkForm next={next} remember={remember} onPendingChange={setEmailPending} />
       {message ? (
         <p
           role="alert"
