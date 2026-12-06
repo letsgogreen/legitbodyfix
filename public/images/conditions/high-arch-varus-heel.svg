@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 380" role="img" aria-labelledby="t d">
+  <title id="t">High arch compared with a varus heel</title>
+  <desc id="d">Left: a foot seen from the inside with a high inner arch, compared with a dashed typical arch height. Right: a right heel seen from behind, tilted inward away from a vertical reference line.</desc>
+  <style>
+    .lbl{font:700 11px 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.12em;fill:#1f1f1f}
+    .cap{font:600 14px 'Archivo',ui-sans-serif,system-ui,sans-serif;fill:#1f1f1f}
+    .sm{font:500 12px 'Archivo',ui-sans-serif,system-ui,sans-serif;fill:#6b6b66}
+    .ink{fill:none;stroke:#1f1f1f;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+    .ref{fill:none;stroke:#8a8a84;stroke-width:1.5;stroke-dasharray:6 6}
+  </style>
+  <rect width="760" height="380" fill="#fbfaf6"/>
+  <line x1="380" y1="24" x2="380" y2="356" stroke="#deddd6" stroke-width="1"/>
+
+  <!-- Panel A: side view, inner arch -->
+  <text x="28" y="44" class="lbl">A · INSIDE VIEW</text>
+  <text x="28" y="66" class="cap">Pes cavus: the inner arch sits high</text>
+  <line x1="28" y1="300" x2="352" y2="300" stroke="#1f1f1f" stroke-width="1.5"/>
+  <!-- arch space -->
+  <path d="M112 300 Q196 196 280 300 Z" fill="#c9ef3c" stroke="none"/>
+  <!-- typical arch reference -->
+  <path d="M112 300 Q196 254 280 300" class="ref"/>
+  <!-- leg -->
+  <path d="M96 210 L102 96 M152 180 L144 96" class="ink"/>
+  <!-- foot outline -->
+  <path d="M112 300 C88 300 70 292 66 270 C62 246 72 222 96 210 L152 180 C192 186 232 210 292 252 C316 266 334 276 338 288 C340 298 330 300 318 300 L280 300 Q196 196 112 300 Z" class="ink" fill="#ffffff" fill-opacity=".001"/>
+  <!-- callouts -->
+  <line x1="196" y1="246" x2="236" y2="150" stroke="#1f1f1f" stroke-width="1.2"/>
+  <circle cx="196" cy="246" r="3.5" fill="#1f1f1f"/>
+  <text x="240" y="140" class="cap">High inner arch</text>
+  <text x="28" y="356" class="sm">- - -  dashed line: a typical arch height, for comparison</text>
+  <text x="60" y="322" class="sm">heel</text>
+  <text x="282" y="322" class="sm">ball of foot</text>
+
+  <!-- Panel B: rear view, varus heel -->
+  <text x="408" y="44" class="lbl">B · BACK VIEW, RIGHT HEEL</text>
+  <text x="408" y="66" class="cap">Hindfoot varus: the heel tilts inward</text>
+  <line x1="408" y1="300" x2="732" y2="300" stroke="#1f1f1f" stroke-width="1.5"/>
+  <!-- vertical reference -->
+  <line x1="570" y1="92" x2="570" y2="300" class="ref"/>
+  <!-- leg -->
+  <path d="M542 96 L546 196 M598 96 L594 196" class="ink"/>
+  <!-- heel, rotated so its base shifts toward the inside -->
+  <g transform="translate(570 242) rotate(14)">
+    <rect x="-34" y="-50" width="68" height="100" rx="32" fill="#c9ef3c" stroke="#1f1f1f" stroke-width="2.5"/>
+    <line x1="0" y1="-70" x2="0" y2="66" stroke="#1f1f1f" stroke-width="2.5"/>
+  </g>
+  <text x="632" y="226" class="cap">heel axis</text>
+  <text x="632" y="244" class="sm">tilted vs. the</text><text x="632" y="260" class="sm">dashed vertical</text>
+  <text x="414" y="334" class="lbl">◀ INSIDE (MEDIAL)</text>
+  <text x="590" y="334" class="lbl">OUTSIDE (LATERAL) ▶</text>
+</svg>
