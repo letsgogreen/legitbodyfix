@@ -67,6 +67,49 @@ function slugify(text: string, index: number) {
   return base ? `${base}` : `section-${index + 1}`;
 }
 
+const BODY = "text-[1.0625rem] leading-[1.8] text-foreground/90 sm:text-lg sm:leading-[1.8]";
+
+/** Callout text: lines that start with "• " render as a list, other lines as paragraphs. */
+function CalloutText({ text }: { text: string }) {
+  const parts = text.split(/\n\s*\n/).map((part) => part.split("\n").filter((line) => line.trim()));
+  return (
+    <div className="mt-4 space-y-3 text-base leading-[1.75] text-foreground/90 sm:text-[1.0625rem]">
+      {parts.map((lines, index) =>
+        lines.length && lines.every((line) => /^\s*[•-]\s/.test(line)) ? (
+          <ul key={index} className="space-y-2">
+            {lines.map((line, i) => (
+              <li key={i} className="flex gap-3">
+                <span
+                  className="mt-[0.7em] h-1.5 w-1.5 shrink-0 bg-foreground"
+                  aria-hidden="true"
+                />
+                <span>
+                  <Rich value={line.replace(/^\s*[•-]\s/, "")} />
+                </span>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p key={index} className="whitespace-pre-wrap">
+            <Rich value={lines.join("\n")} />
+          </p>
+        ),
+      )}
+    </div>
+  );
+}
+
+function readingMinutes(condition: Condition, blocks: RecipeContentBlock[]) {
+  const text = [
+    condition.summary,
+    condition.screening,
+    ...blocks.map((block) =>
+      "text" in block ? block.text : "items" in block ? block.items.join(" ") : "",
+    ),
+  ].join(" ");
+  return Math.max(1, Math.round(text.split(/\s+/).filter(Boolean).length / 220));
+}
+
 type Section = { id: string; title: string; blocks: RecipeContentBlock[] };
 
 function toSections(blocks: RecipeContentBlock[]) {
@@ -135,7 +178,7 @@ function Block({ block }: { block: RecipeContentBlock }) {
     return <h3 className="pt-2 text-xl font-bold leading-snug">{block.text}</h3>;
   if (block.type === "paragraph")
     return (
-      <p className="whitespace-pre-wrap text-[17px] leading-8 text-foreground/80">
+      <p className={`whitespace-pre-wrap ${BODY}`}>
         <Rich value={block.text} />
       </p>
     );
@@ -145,11 +188,11 @@ function Block({ block }: { block: RecipeContentBlock }) {
       return (
         <ol className="space-y-3">
           {items.map((item, index) => (
-            <li key={index} className="flex gap-4 border border-border bg-card p-4 sm:p-5">
+            <li key={index} className="flex gap-4 border border-border bg-card px-4 py-5 sm:px-6">
               <span className="flex h-8 w-8 shrink-0 items-center justify-center bg-foreground font-mono text-sm font-bold text-background">
                 {index + 1}
               </span>
-              <span className="pt-0.5 text-base leading-7 text-foreground/80">
+              <span className={`pt-0.5 ${BODY}`}>
                 <Rich value={item} />
               </span>
             </li>
@@ -157,11 +200,11 @@ function Block({ block }: { block: RecipeContentBlock }) {
         </ol>
       );
     return (
-      <ul className="space-y-3">
+      <ul className="space-y-4">
         {items.map((item, index) => (
-          <li key={index} className="flex gap-3 text-base leading-7 text-foreground/80">
+          <li key={index} className={`flex gap-4 ${BODY}`}>
             <span
-              className="mt-[0.7rem] h-2 w-2 shrink-0 bg-accent ring-1 ring-foreground/70"
+              className="mt-[0.75em] h-2 w-2 shrink-0 bg-accent ring-1 ring-foreground/70"
               aria-hidden="true"
             />
             <span>
@@ -177,7 +220,7 @@ function Block({ block }: { block: RecipeContentBlock }) {
     const Icon = warn ? AlertTriangle : Info;
     return (
       <aside
-        className={`border p-5 sm:p-6 ${warn ? "border-foreground bg-card" : "border-border bg-secondary/70"}`}
+        className={`border px-5 py-6 sm:px-7 ${warn ? "border-foreground bg-card" : "border-border bg-secondary/70"}`}
       >
         <p className="flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-[0.14em]">
           <span
@@ -187,9 +230,7 @@ function Block({ block }: { block: RecipeContentBlock }) {
           </span>
           {block.title || "Note"}
         </p>
-        <p className="mt-3 whitespace-pre-wrap text-[15px] leading-7 text-foreground/80">
-          <Rich value={block.text} />
-        </p>
+        <CalloutText text={block.text} />
       </aside>
     );
   }
@@ -219,7 +260,7 @@ function Block({ block }: { block: RecipeContentBlock }) {
 
 function Blocks({ blocks }: { blocks: RecipeContentBlock[] }) {
   return (
-    <div className="space-y-6">
+    <div className="space-y-7">
       {groupButtons(blocks).map((item, index) =>
         Array.isArray(item) ? (
           <LinkCards key={`links-${index}`} buttons={item} />
@@ -237,7 +278,7 @@ function Fact({ label, children }: { label: string; children: ReactNode }) {
       <dt className="font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-muted-foreground">
         {label}
       </dt>
-      <dd className="mt-2 text-sm leading-6">{children}</dd>
+      <dd className="mt-2 text-[15px] leading-7">{children}</dd>
     </div>
   );
 }
@@ -249,7 +290,9 @@ export function ConditionGuide({
   condition: Condition;
   region?: string | undefined;
 }) {
-  const { intro, sections } = toSections(normalizeRecipeBlocks(condition.content_blocks));
+  const allBlocks = normalizeRecipeBlocks(condition.content_blocks);
+  const { intro, sections } = toSections(allBlocks);
+  const minutes = readingMinutes(condition, allBlocks);
   const aliases = condition.tags
     .split(",")
     .map((tag) => tag.trim())
@@ -304,11 +347,11 @@ export function ConditionGuide({
             </>
           ) : null}
         </p>
-        <h1 className="mt-4 max-w-4xl text-4xl font-extrabold uppercase leading-[0.95] sm:text-6xl">
+        <h1 className="mt-4 max-w-4xl text-[2.5rem] font-extrabold uppercase leading-[0.95] sm:text-6xl">
           {condition.title}
         </h1>
         {condition.summary ? (
-          <p className="mt-6 max-w-3xl text-lg leading-8 sm:text-xl sm:leading-9">
+          <p className="mt-6 max-w-[38rem] text-xl leading-[1.6] sm:text-[1.375rem]">
             {condition.summary}
           </p>
         ) : null}
@@ -329,12 +372,15 @@ export function ConditionGuide({
         )}
         <p className="mt-6 flex max-w-3xl items-start gap-2 text-xs leading-5 text-muted-foreground">
           <Info className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-          Educational reference, not a diagnosis or personalized treatment plan.
+          <span>
+            <span className="font-semibold text-foreground">{minutes} min read</span> · Educational
+            reference, not a diagnosis or personalized treatment plan.
+          </span>
         </p>
       </header>
 
-      <div className="mt-10 grid gap-10 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-16">
-        <aside className="lg:order-2">
+      <div className="mt-8 grid gap-12 lg:mt-12 lg:grid-cols-[minmax(0,1fr)_280px] lg:gap-20">
+        <aside className="order-2">
           <div className="space-y-6 lg:sticky lg:top-24">
             <div className="border border-border bg-card p-5">
               <p className="mb-4 font-mono text-[11px] font-bold uppercase tracking-[0.14em]">
@@ -367,24 +413,52 @@ export function ConditionGuide({
           </div>
         </aside>
 
-        <article className="min-w-0 max-w-3xl lg:order-1">
+        <article className="order-1 min-w-0 max-w-[42rem]">
+          {sections.length > 1 && (
+            <details className="group mb-10 border border-border bg-card lg:hidden">
+              <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between px-5 font-mono text-[11px] font-bold uppercase tracking-[0.14em]">
+                On this page · {sections.length} sections
+                <span
+                  className="text-base transition-transform group-open:rotate-45"
+                  aria-hidden="true"
+                >
+                  ＋
+                </span>
+              </summary>
+              <ol className="border-t border-border px-5 py-3">
+                {sections.map((section, index) => (
+                  <li key={section.id}>
+                    <a
+                      href={`#${section.id}`}
+                      className="flex min-h-11 items-center gap-3 py-1 text-[15px] leading-6"
+                    >
+                      <span className="font-mono text-[11px] text-muted-foreground">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                      <span>{section.title}</span>
+                    </a>
+                  </li>
+                ))}
+              </ol>
+            </details>
+          )}
           {intro.length > 0 && (
-            <div className="mb-12">
+            <div className="mb-16">
               <Blocks blocks={intro} />
             </div>
           )}
-          <div className="space-y-14">
+          <div className="space-y-16 sm:space-y-20">
             {sections.map((section, index) => (
               <section key={section.id} id={section.id} className="scroll-mt-24">
-                <div className="flex items-baseline gap-4 border-t-2 border-foreground pt-5">
-                  <span className="font-mono text-xs font-bold text-muted-foreground">
+                <div className="border-t border-foreground/80 pt-5">
+                  <span className="font-mono text-xs font-bold tracking-[0.14em] text-muted-foreground">
                     {String(index + 1).padStart(2, "0")}
                   </span>
-                  <h2 className="text-2xl font-extrabold leading-tight tracking-tight sm:text-3xl">
+                  <h2 className="mt-3 text-[1.625rem] font-bold leading-[1.2] tracking-tight sm:text-[2rem]">
                     {section.title}
                   </h2>
                 </div>
-                <div className="mt-6">
+                <div className="mt-7">
                   <Blocks blocks={section.blocks} />
                 </div>
               </section>
