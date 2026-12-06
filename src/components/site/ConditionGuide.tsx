@@ -1,0 +1,244 @@
+import type { ReactNode } from "react";
+import { Link } from "@tanstack/react-router";
+import { AlertTriangle, ArrowRight, ArrowUpRight, Info } from "lucide-react";
+import { RecipeBlockContent } from "@/components/recipes/RecipeBlockContent";
+import { normalizeRecipeBlocks, type RecipeContentBlock } from "@/lib/recipe-blocks";
+import type { Condition } from "@/lib/conditions";
+
+const SITE_HOSTS = new Set(["legitbodyfix.com", "www.legitbodyfix.com"]);
+const INLINE = /\[([^\]]+)]\((https?:\/\/[^\s)]+|\/[^\s)]*)\)|\*\*([^*]+)\*\*/g;
+
+/** Returns a same-site path for internal links, the URL itself for safe external links, or null. */
+function resolveHref(value: string): { href: string; internal: boolean } | null {
+  const trimmed = value.trim();
+  if (/^\/(?!\/)/.test(trimmed)) return { href: trimmed, internal: true };
+  try {
+    const url = new URL(trimmed);
+    if (url.protocol !== "https:" && url.protocol !== "http:") return null;
+    if (SITE_HOSTS.has(url.hostname.toLowerCase())) return { href: `${url.pathname}${url.search}${url.hash}`, internal: true };
+    return { href: url.toString(), internal: false };
+  } catch {
+    return null;
+  }
+}
+
+function Rich({ value }: { value: string }) {
+  const parts: ReactNode[] = [];
+  let cursor = 0;
+  for (const match of value.matchAll(INLINE)) {
+    const index = match.index ?? 0;
+    if (index > cursor) parts.push(value.slice(cursor, index));
+    if (match[3]) parts.push(<strong key={index} className="font-bold text-foreground">{match[3]}</strong>);
+    else {
+      const link = resolveHref(match[2] ?? "");
+      parts.push(link ? <a key={index} href={link.href} {...(link.internal ? {} : { target: "_blank", rel: "noopener noreferrer" })} className="font-semibold text-foreground underline decoration-accent decoration-2 underline-offset-4">{match[1]}</a> : match[0]);
+    }
+    cursor = index + match[0].length;
+  }
+  if (cursor < value.length) parts.push(value.slice(cursor));
+  return <>{parts}</>;
+}
+
+function slugify(text: string, index: number) {
+  const base = text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60);
+  return base ? `${base}` : `section-${index + 1}`;
+}
+
+type Section = { id: string; title: string; blocks: RecipeContentBlock[] };
+
+function toSections(blocks: RecipeContentBlock[]) {
+  const intro: RecipeContentBlock[] = [];
+  const sections: Section[] = [];
+  const used = new Set<string>();
+  for (const block of blocks) {
+    if (block.type === "heading" && block.level === 2) {
+      let id = slugify(block.text, sections.length);
+      while (used.has(id)) id = `${id}-${sections.length + 1}`;
+      used.add(id);
+      sections.push({ id, title: block.text, blocks: [] });
+    } else (sections.at(-1)?.blocks ?? intro).push(block);
+  }
+  return { intro, sections };
+}
+
+/** Groups runs of consecutive buttons so they can render as a set of link cards. */
+function groupButtons(blocks: RecipeContentBlock[]) {
+  const out: (RecipeContentBlock | Extract<RecipeContentBlock, { type: "button" }>[])[] = [];
+  for (const block of blocks) {
+    const last = out.at(-1);
+    if (block.type === "button") Array.isArray(last) ? last.push(block) : out.push([block]);
+    else out.push(block);
+  }
+  return out;
+}
+
+function LinkCards({ buttons }: { buttons: Extract<RecipeContentBlock, { type: "button" }>[] }) {
+  const links = buttons.flatMap((button) => { const link = resolveHref(button.url); return link && button.label.trim() ? [{ ...link, label: button.label, id: button.id }] : []; });
+  if (!links.length) return null;
+  return (
+    <div className="grid gap-3 sm:grid-cols-2">
+      {links.map((link) => (
+        <a key={link.id} href={link.href} {...(link.internal ? {} : { target: "_blank", rel: "noopener noreferrer" })} className="group flex min-h-16 items-center justify-between gap-4 border border-border bg-card px-5 py-4 text-sm font-bold transition hover:border-foreground hover:bg-accent/40">
+          <span>{link.label}</span>
+          {link.internal ? <ArrowRight className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5" aria-hidden="true" /> : <ArrowUpRight className="h-4 w-4 shrink-0 text-muted-foreground group-hover:text-foreground" aria-hidden="true" />}
+        </a>
+      ))}
+    </div>
+  );
+}
+
+function Block({ block }: { block: RecipeContentBlock }) {
+  if (block.type === "heading") return <h3 className="pt-2 text-xl font-bold leading-snug">{block.text}</h3>;
+  if (block.type === "paragraph") return <p className="whitespace-pre-wrap text-[17px] leading-8 text-foreground/80"><Rich value={block.text} /></p>;
+  if (block.type === "list") {
+    const items = block.items.filter((item) => item.trim());
+    if (block.style === "numbered")
+      return (
+        <ol className="space-y-3">
+          {items.map((item, index) => (
+            <li key={index} className="flex gap-4 border border-border bg-card p-4 sm:p-5">
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center bg-foreground font-mono text-sm font-bold text-background">{index + 1}</span>
+              <span className="pt-0.5 text-base leading-7 text-foreground/80"><Rich value={item} /></span>
+            </li>
+          ))}
+        </ol>
+      );
+    return (
+      <ul className="space-y-3">
+        {items.map((item, index) => (
+          <li key={index} className="flex gap-3 text-base leading-7 text-foreground/80">
+            <span className="mt-[0.7rem] h-2 w-2 shrink-0 bg-accent ring-1 ring-foreground/70" aria-hidden="true" />
+            <span><Rich value={item} /></span>
+          </li>
+        ))}
+      </ul>
+    );
+  }
+  if (block.type === "callout") {
+    const warn = /assess|seek|see a|red flag|warning/i.test(block.title);
+    const Icon = warn ? AlertTriangle : Info;
+    return (
+      <aside className={`border p-5 sm:p-6 ${warn ? "border-foreground bg-card" : "border-border bg-secondary/70"}`}>
+        <p className="flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-[0.14em]">
+          <span className={`flex h-6 w-6 items-center justify-center ${warn ? "bg-foreground text-background" : "bg-accent text-foreground"}`}><Icon className="h-3.5 w-3.5" aria-hidden="true" /></span>
+          {block.title || "Note"}
+        </p>
+        <p className="mt-3 whitespace-pre-wrap text-[15px] leading-7 text-foreground/80"><Rich value={block.text} /></p>
+      </aside>
+    );
+  }
+  if (block.type === "image") {
+    const link = resolveHref(block.url);
+    if (!link) return null;
+    return (
+      <figure className="overflow-hidden border border-border bg-card">
+        <img src={link.href} alt={block.alt} loading="lazy" className="w-full object-contain" />
+        {block.caption || block.source ? (
+          <figcaption className="border-t border-border px-5 py-3 text-xs leading-5 text-muted-foreground">
+            {block.caption ? <Rich value={block.caption} /> : null}
+            {block.source ? <span className="ml-2 font-mono text-[9px] uppercase tracking-wider">Source: {block.source}</span> : null}
+          </figcaption>
+        ) : null}
+      </figure>
+    );
+  }
+  if (block.type === "divider") return <hr className="border-border" />;
+  // Toggles, videos and quotes keep their shared recipe presentation.
+  return <RecipeBlockContent compact blocks={[block]} />;
+}
+
+function Blocks({ blocks }: { blocks: RecipeContentBlock[] }) {
+  return (
+    <div className="space-y-6">
+      {groupButtons(blocks).map((item, index) => Array.isArray(item) ? <LinkCards key={`links-${index}`} buttons={item} /> : <Block key={item.id} block={item} />)}
+    </div>
+  );
+}
+
+function Fact({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <div className="border-t border-border py-4 first:border-t-0 first:pt-0 last:pb-0">
+      <dt className="font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-muted-foreground">{label}</dt>
+      <dd className="mt-2 text-sm leading-6">{children}</dd>
+    </div>
+  );
+}
+
+export function ConditionGuide({ condition, region }: { condition: Condition; region?: string | undefined }) {
+  const { intro, sections } = toSections(normalizeRecipeBlocks(condition.content_blocks));
+  const aliases = condition.tags.split(",").map((tag) => tag.trim()).filter(Boolean);
+  const source = condition.sourceUrl.startsWith("https://") ? condition.sourceUrl : "";
+  const facts = (
+    <dl>
+      {condition.joints ? <Fact label="Areas involved">{condition.joints}</Fact> : null}
+      {condition.screening ? <Fact label="What to notice">{condition.screening}</Fact> : null}
+      {condition.tightMuscles ? <Fact label="Often overactive or restricted"><span className="whitespace-pre-line">{condition.tightMuscles}</span></Fact> : null}
+      {condition.weakMuscles ? <Fact label="Often underactive"><span className="whitespace-pre-line">{condition.weakMuscles}</span></Fact> : null}
+      {source ? <Fact label="Reference"><a href={source} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-semibold underline decoration-accent decoration-2 underline-offset-4">{condition.sourceName || "Reference"}<ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" /></a></Fact> : null}
+    </dl>
+  );
+
+  return (
+    <>
+      <header className="border-b border-border pb-10">
+        <Link to="/conditions" search={{ region }} className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-muted-foreground hover:text-foreground">← All conditions</Link>
+        <p className="mt-4 font-mono text-xs font-bold uppercase tracking-[0.16em] text-muted-foreground">
+          Learn · Conditions{condition.bodyRegion ? <> · <span className="text-foreground">{condition.bodyRegion}</span></> : null}
+        </p>
+        <h1 className="mt-4 max-w-4xl text-4xl font-extrabold uppercase leading-[0.95] sm:text-6xl">{condition.title}</h1>
+        {condition.summary ? <p className="mt-6 max-w-3xl text-lg leading-8 sm:text-xl sm:leading-9">{condition.summary}</p> : null}
+        {aliases.length > 0 && (
+          <div className="mt-6 flex flex-wrap items-center gap-2">
+            <span className="mr-1 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-muted-foreground">Also called</span>
+            {aliases.map((alias) => <span key={alias} className="border border-border bg-card px-3 py-1 text-xs font-semibold">{alias}</span>)}
+          </div>
+        )}
+        <p className="mt-6 flex max-w-3xl items-start gap-2 text-xs leading-5 text-muted-foreground"><Info className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />Educational reference, not a diagnosis or personalized treatment plan.</p>
+      </header>
+
+      <div className="mt-10 grid gap-10 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-16">
+        <aside className="lg:order-2">
+          <div className="space-y-6 lg:sticky lg:top-24">
+            <div className="border border-border bg-card p-5">
+              <p className="mb-4 font-mono text-[11px] font-bold uppercase tracking-[0.14em]">At a glance</p>
+              {facts}
+            </div>
+            {sections.length > 1 && (
+              <nav aria-label="On this page" className="hidden lg:block">
+                <p className="mb-3 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-muted-foreground">On this page</p>
+                <ol className="space-y-1 border-l border-border">
+                  {sections.map((section, index) => (
+                    <li key={section.id}>
+                      <a href={`#${section.id}`} className="-ml-px flex gap-3 border-l-2 border-transparent py-1.5 pl-4 text-sm leading-5 text-muted-foreground hover:border-foreground hover:text-foreground">
+                        <span className="font-mono text-[11px] leading-5">{String(index + 1).padStart(2, "0")}</span>
+                        <span>{section.title}</span>
+                      </a>
+                    </li>
+                  ))}
+                </ol>
+              </nav>
+            )}
+          </div>
+        </aside>
+
+        <article className="min-w-0 max-w-3xl lg:order-1">
+          {intro.length > 0 && <div className="mb-12"><Blocks blocks={intro} /></div>}
+          <div className="space-y-14">
+            {sections.map((section, index) => (
+              <section key={section.id} id={section.id} className="scroll-mt-24">
+                <div className="flex items-baseline gap-4 border-t-2 border-foreground pt-5">
+                  <span className="font-mono text-xs font-bold text-muted-foreground">{String(index + 1).padStart(2, "0")}</span>
+                  <h2 className="text-2xl font-extrabold leading-tight tracking-tight sm:text-3xl">{section.title}</h2>
+                </div>
+                <div className="mt-6"><Blocks blocks={section.blocks} /></div>
+              </section>
+            ))}
+          </div>
+          {condition.relatedVideoIds?.split(",").map((id) => id.trim()).filter(Boolean).map((id) => (
+            <a key={id} className="mt-12 inline-flex min-h-12 items-center gap-2 bg-accent px-5 font-bold" href={`/video.html?id=${encodeURIComponent(id)}`}>View related program <ArrowRight className="h-4 w-4" aria-hidden="true" /></a>
+          ))}
+        </article>
+      </div>
+    </>
+  );
+}

@@ -37,18 +37,59 @@
         {
           "id": "pes-cavus-alignment-p",
           "type": "paragraph",
-          "text": "Pes cavus describes a high medial arch; hindfoot varus describes the heel tilting inward. When they occur together, the pattern is called cavovarus. Look at the forefoot, heel and arch together: the shape of one segment can change how another meets the ground."
+          "text": "These terms describe different parts of the foot. They can appear on their own or together."
+        },
+        {
+          "id": "pes-cavus-alignment-img",
+          "type": "image",
+          "url": "https://www.legitbodyfix.com/images/conditions/high-arch-varus-heel.svg",
+          "alt": "Two schematic drawings. Left: a foot seen from the inside with a high inner arch, compared with a dashed typical arch height. Right: a right heel seen from behind, tilted inward away from a vertical reference line.",
+          "caption": "Schematic only, not to scale. A photograph alone cannot show the cause or flexibility of either shape.",
+          "source": "",
+          "fit": "contain",
+          "aspect": "auto"
+        },
+        {
+          "id": "pes-cavus-alignment-list",
+          "type": "list",
+          "style": "bullet",
+          "items": [
+            "**Pes cavus**: the inner (medial) arch sits higher than usual.",
+            "**Hindfoot varus**: seen from behind, the heel tilts inward.",
+            "**Cavovarus**: the name used when both appear together."
+          ]
+        },
+        {
+          "id": "pes-cavus-alignment-p2",
+          "type": "paragraph",
+          "text": "Look at the forefoot, heel and arch together: the shape of one segment can change how another meets the ground."
         },
         {
           "id": "pes-cavus-compensation-h",
           "type": "heading",
           "level": 2,
-          "text": "How the forefoot changes the heel"
+          "text": "How the forefoot can tip the heel"
         },
         {
           "id": "pes-cavus-compensation-p",
           "type": "paragraph",
-          "text": "A lowered first ray—the inner column containing the first metatarsal—can change the foot’s contact with the ground. The heel may tilt into varus to accommodate the forefoot. This is why forefoot valgus and hindfoot varus can appear together: they describe different parts of the foot. Clinical assessment distinguishes a flexible compensation from a fixed hindfoot position."
+          "text": "In many cavovarus feet, the chain starts at the front of the foot:"
+        },
+        {
+          "id": "pes-cavus-compensation-steps",
+          "type": "list",
+          "style": "numbered",
+          "items": [
+            "**The first ray points down.** The first ray is the inner column of the foot, including the big-toe metatarsal. When it is lowered, the inner forefoot meets the ground first.",
+            "**The forefoot sits in valgus.** With its inner side lower, the forefoot is tilted relative to the heel.",
+            "**The heel tilts to compensate.** To bring the outer forefoot down as well, the heel may tilt into varus. This is why forefoot valgus and hindfoot varus can appear together: they describe different parts of the foot."
+          ]
+        },
+        {
+          "id": "pes-cavus-assessment-callout",
+          "type": "callout",
+          "title": "Flexible or fixed?",
+          "text": "Clinical assessment distinguishes a flexible compensation from a fixed hindfoot position. A clinician may use the Coleman block test to see how the heel responds when first-ray loading is relieved. It helps identify a forefoot-driven contribution; it is not a before-and-after exercise result or a test to interpret from an unlabeled photograph."
         },
         {
           "id": "pes-cavus-muscles-h",
@@ -59,7 +100,16 @@
         {
           "id": "pes-cavus-muscles-p",
           "type": "paragraph",
-          "text": "In a commonly described CMT-related cavovarus pattern, fibularis longus and tibialis posterior act relatively strongly compared with tibialis anterior and fibularis brevis. Longus contributes to first-ray plantarflexion; posterior tibialis contributes to inversion. This model concerns relative muscle balance, not proof that every high-arched foot has the same tight or weak muscles."
+          "text": "In a commonly described CMT-related cavovarus pattern, some muscles act relatively strongly compared with others:"
+        },
+        {
+          "id": "pes-cavus-muscles-list",
+          "type": "list",
+          "style": "bullet",
+          "items": [
+            "**Relatively stronger:** fibularis longus, which helps lower the first ray, and tibialis posterior, which turns the foot inward (inversion).",
+            "**Relatively weaker:** tibialis anterior and fibularis brevis."
+          ]
         },
         {
           "id": "pes-cavus-actions-p",
@@ -67,9 +117,10 @@
           "text": "Fibularis longus and brevis both help evert and plantarflex the foot, but their attachments differ. Treating all the peroneals as one weak group misses that distinction. Tibialis anterior combines dorsiflexion with inversion; tibialis posterior combines plantarflexion with inversion. The arch also relies on intrinsic muscles, plantar fascia and ligaments."
         },
         {
-          "id": "pes-cavus-assessment-p",
-          "type": "paragraph",
-          "text": "A clinician may use the Coleman block test to see how the heel responds when first-ray loading is relieved. This helps identify a forefoot-driven contribution; it is not a before-and-after exercise result or a test to interpret from an unlabeled photograph."
+          "id": "pes-cavus-muscles-note",
+          "type": "callout",
+          "title": "Keep in mind",
+          "text": "This model concerns relative muscle balance in one well-described pattern. It is not proof that every high-arched foot has the same tight or weak muscles."
         },
         {
           "id": "pes-cavus-reference",
@@ -96,8 +147,9 @@
         },
         {
           "id": "pes-cavus-p2",
-          "type": "paragraph",
-          "text": "Seek assessment for pain, repeated ankle injuries, or difficulty walking. A new or progressively changing arch, especially with weakness or numbness, also deserves clinical assessment."
+          "type": "callout",
+          "title": "Seek an assessment if you notice",
+          "text": "• Pain, repeated ankle injuries, or difficulty walking\n• An arch that is new or keeps changing over time\n• Weakness or numbness alongside those changes"
         },
         {
           "id": "pes-cavus-h3",
@@ -114,13 +166,13 @@
           "id": "pes-cavus-link0",
           "type": "button",
           "label": "Explore Heel Rise",
-          "url": "/recipes/heel-rise"
+          "url": "https://www.legitbodyfix.com/recipes/heel-rise"
         },
         {
           "id": "pes-cavus-link1",
           "type": "button",
           "label": "Read about ankle sprain recovery",
-          "url": "/conditions/ankle-sprain-recovery"
+          "url": "https://www.legitbodyfix.com/conditions/ankle-sprain-recovery"
         }
       ]
     },
