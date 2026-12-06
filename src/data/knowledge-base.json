@@ -97,6 +97,16 @@
           ]
         },
         {
+          "id": "pes-cavus-compensation-img",
+          "type": "image",
+          "url": "https://www.legitbodyfix.com/images/conditions/forefoot-drives-heel.svg",
+          "alt": "Two schematic drawings of a right foot seen from behind. Left: the row of forefoot bones tilts, with the big-toe side on the ground and the outer side lifted. Right: the heel tilts inward, which brings the whole row of forefoot bones down onto the ground.",
+          "caption": "Schematic only, not to scale. Steps 1 to 3 in one picture.",
+          "source": "",
+          "fit": "contain",
+          "aspect": "auto"
+        },
+        {
           "id": "pes-cavus-compensation-p2",
           "type": "paragraph",
           "text": "That is why forefoot valgus and hindfoot varus can appear together. They describe different parts of the same foot."
@@ -123,8 +133,8 @@
           "type": "list",
           "style": "bullet",
           "items": [
-            "**Pulling harder:** fibularis longus, which pulls the big-toe side down, and tibialis posterior, which turns the foot inward.",
-            "**Pulling less:** tibialis anterior and fibularis brevis."
+            "**Pulling harder:** [Fibularis longus](/muscles/fibularis-longus), which pulls the big-toe side down, and tibialis posterior, which turns the foot inward.",
+            "**Pulling less:** [Tibialis anterior](/muscles/tibialis-anterior), which lifts the foot, and [fibularis brevis](/muscles/fibularis-brevis), which turns the sole outward."
           ]
         },
         {
@@ -176,6 +186,23 @@
           "type": "callout",
           "title": "Seek an assessment if you notice",
           "text": "• Pain, repeated ankle injuries, or difficulty walking\n• An arch that is new or keeps changing over time\n• Weakness or numbness alongside those changes"
+        },
+        {
+          "id": "pes-cavus-questions-h",
+          "type": "heading",
+          "level": 3,
+          "text": "Questions to bring to your appointment"
+        },
+        {
+          "id": "pes-cavus-questions",
+          "type": "list",
+          "style": "bullet",
+          "items": [
+            "Is my heel tilt flexible, or is it fixed?",
+            "Is the front of my foot driving the heel position?",
+            "Could a nerve condition be involved?",
+            "Which shoes or insoles would suit my foot?"
+          ]
         },
         {
           "id": "pes-cavus-h3",

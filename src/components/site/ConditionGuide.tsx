@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { AlertTriangle, ArrowRight, ArrowUpRight, Info } from "lucide-react";
 import { RecipeBlockContent } from "@/components/recipes/RecipeBlockContent";
@@ -66,6 +66,9 @@ function slugify(text: string, index: number) {
     .slice(0, 60);
   return base ? `${base}` : `section-${index + 1}`;
 }
+
+/** A list item shaped like "**Label:** text" renders as a term card. */
+const TERM = /^\*\*([^*]+?):?\*\*:?\s+([\s\S]+)$/;
 
 const BODY = "text-[1.0625rem] leading-[1.8] text-foreground/90 sm:text-lg sm:leading-[1.8]";
 
@@ -184,6 +187,26 @@ function Block({ block }: { block: RecipeContentBlock }) {
     );
   if (block.type === "list") {
     const items = block.items.filter((item) => item.trim());
+    const terms = items.map((item) => item.match(TERM));
+    if (block.style === "bullet" && items.length >= 2 && items.length <= 4 && terms.every(Boolean))
+      return (
+        <dl className={`grid gap-3 ${items.length === 2 ? "sm:grid-cols-2" : "sm:grid-cols-3"}`}>
+          {terms.map((match, index) => (
+            <div key={index} className="flex flex-col border border-border bg-card p-5">
+              <dt className="flex items-center gap-2 text-base font-bold leading-snug">
+                <span
+                  className="h-2.5 w-2.5 shrink-0 bg-accent ring-1 ring-foreground/70"
+                  aria-hidden="true"
+                />
+                {match?.[1]}
+              </dt>
+              <dd className="mt-2 text-[15px] leading-[1.7] text-foreground/85">
+                <Rich value={match?.[2] ?? ""} />
+              </dd>
+            </div>
+          ))}
+        </dl>
+      );
     if (block.style === "numbered")
       return (
         <ol className="space-y-3">
@@ -293,6 +316,29 @@ export function ConditionGuide({
   const allBlocks = normalizeRecipeBlocks(condition.content_blocks);
   const { intro, sections } = toSections(allBlocks);
   const minutes = readingMinutes(condition, allBlocks);
+  const [active, setActive] = useState<string>("");
+  const [progress, setProgress] = useState(0);
+  const sectionKey = sections.map((section) => section.id).join("|");
+  useEffect(() => {
+    const ids = sectionKey.split("|").filter(Boolean);
+    const onScroll = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      setProgress(max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0);
+      let current = "";
+      for (const id of ids) {
+        const element = document.getElementById(id);
+        if (element && element.getBoundingClientRect().top < window.innerHeight * 0.3) current = id;
+      }
+      setActive(current);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, [sectionKey]);
   const aliases = condition.tags
     .split(",")
     .map((tag) => tag.trim())
@@ -330,6 +376,12 @@ export function ConditionGuide({
 
   return (
     <>
+      <div className="fixed inset-x-0 top-0 z-50 h-1 bg-transparent" aria-hidden="true">
+        <div
+          className="h-full origin-left bg-accent"
+          style={{ transform: `scaleX(${progress})` }}
+        />
+      </div>
       <header className="border-b border-border pb-10">
         <Link
           to="/conditions"
@@ -398,7 +450,8 @@ export function ConditionGuide({
                     <li key={section.id}>
                       <a
                         href={`#${section.id}`}
-                        className="-ml-px flex gap-3 border-l-2 border-transparent py-1.5 pl-4 text-sm leading-5 text-muted-foreground hover:border-foreground hover:text-foreground"
+                        aria-current={active === section.id ? "location" : undefined}
+                        className={`-ml-px flex gap-3 border-l-2 py-1.5 pl-4 text-sm leading-5 transition-colors hover:border-foreground hover:text-foreground ${active === section.id ? "border-foreground font-semibold text-foreground" : "border-transparent text-muted-foreground"}`}
                       >
                         <span className="font-mono text-[11px] leading-5">
                           {String(index + 1).padStart(2, "0")}

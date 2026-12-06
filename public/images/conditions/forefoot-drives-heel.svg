@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 360" role="img" aria-labelledby="t d">
+  <title id="t">How a lowered big-toe side can tip the heel into varus</title>
+  <desc id="d">Two schematic drawings of a right foot seen from behind. Left: the row of forefoot bones tilts, with the big-toe side on the ground and the outer side lifted. Right: the heel tilts inward, which brings the whole row of forefoot bones down onto the ground.</desc>
+  <style>
+    .lbl{font:700 11px 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.12em;fill:#1f1f1f}
+    .cap{font:600 14px 'Archivo',ui-sans-serif,system-ui,sans-serif;fill:#1f1f1f}
+    .sm{font:500 12px 'Archivo',ui-sans-serif,system-ui,sans-serif;fill:#6b6b66}
+    .ink{fill:none;stroke:#1f1f1f;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+    .ref{fill:none;stroke:#8a8a84;stroke-width:1.5;stroke-dasharray:6 6}
+    .head{fill:#ffffff;stroke:#1f1f1f;stroke-width:2.5}
+    .first{fill:#c9ef3c;stroke:#1f1f1f;stroke-width:2.5}
+  </style>
+  <rect width="760" height="360" fill="#fbfaf6"/>
+
+  <!-- Panel 1 -->
+  <text x="28" y="44" class="lbl">1 · THE FOREFOOT TILTS</text>
+  <text x="28" y="66" class="cap">The big-toe side touches down first</text>
+  <line x1="28" y1="270" x2="340" y2="270" stroke="#1f1f1f" stroke-width="1.5"/>
+  <line x1="72" y1="262" x2="318" y2="198" class="ref"/>
+  <circle cx="86" cy="254" r="16" class="first"/>
+  <circle cx="136" cy="241" r="13" class="head"/>
+  <circle cx="186" cy="228" r="13" class="head"/>
+  <circle cx="236" cy="215" r="13" class="head"/>
+  <circle cx="286" cy="202" r="13" class="head"/>
+  <!-- gaps under the outer heads -->
+  <path d="M236 230 V266 M286 217 V266" stroke="#1f1f1f" stroke-width="1.2" stroke-dasharray="3 4"/>
+  <text x="250" y="252" class="sm">gap</text>
+  <line x1="86" y1="236" x2="96" y2="150" stroke="#1f1f1f" stroke-width="1.2"/>
+  <text x="70" y="124" class="cap">first ray (big-toe side)</text>
+  <text x="232" y="124" class="sm">· lowered</text>
+  <text x="28" y="304" class="lbl">◀ INSIDE</text>
+  <text x="262" y="304" class="lbl">OUTSIDE ▶</text>
+  <text x="28" y="330" class="sm">Forefoot bones seen from behind.</text><text x="28" y="348" class="sm">This tilt is called forefoot valgus.</text>
+
+  <!-- arrow -->
+  <path d="M356 180 H392 M382 170 L394 180 L382 190" class="ink"/>
+
+  <!-- Panel 2 -->
+  <text x="412" y="44" class="lbl">2 · THE HEEL COMPENSATES</text>
+  <text x="412" y="66" class="cap">The heel tilts inward (varus)</text>
+  <line x1="412" y1="270" x2="732" y2="270" stroke="#1f1f1f" stroke-width="1.5"/>
+  <!-- forefoot heads now all on the ground -->
+  <circle cx="470" cy="254" r="16" class="first"/>
+  <circle cx="520" cy="257" r="13" class="head"/>
+  <circle cx="570" cy="257" r="13" class="head"/>
+  <circle cx="620" cy="257" r="13" class="head"/>
+  <circle cx="670" cy="257" r="13" class="head"/>
+  <!-- vertical reference and leg -->
+  <line x1="570" y1="76" x2="570" y2="236" class="ref"/>
+  <path d="M542 80 L546 128 M598 80 L594 128" class="ink"/>
+  <!-- heel, tilted so its base shifts inward -->
+  <g transform="translate(570 168) rotate(14)">
+    <rect x="-30" y="-42" width="60" height="84" rx="28" fill="#c9ef3c" fill-opacity=".85" stroke="#1f1f1f" stroke-width="2.5"/>
+    <line x1="0" y1="-58" x2="0" y2="56" stroke="#1f1f1f" stroke-width="2.5"/>
+  </g>
+  <text x="628" y="156" class="cap">heel</text>
+  <text x="628" y="174" class="sm">tilts inward</text>
+  <text x="412" y="304" class="lbl">◀ INSIDE</text>
+  <text x="646" y="304" class="lbl">OUTSIDE ▶</text>
+  <text x="412" y="330" class="sm">The foot rolls so the outer forefoot</text><text x="412" y="348" class="sm">reaches the ground too.</text>
+</svg>
