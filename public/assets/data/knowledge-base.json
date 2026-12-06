@@ -18,6 +18,12 @@
       "published": true,
       "content_blocks": [
         {
+          "id": "pes-cavus-summary",
+          "type": "callout",
+          "title": "In short",
+          "text": "• A high arch (pes cavus) and an inward-tilting heel (hindfoot varus) are different things that often show up together.\n• In many feet, the front of the foot drives the heel tilt.\n• Comfort, ankle stability and changes over time matter more than how the arch looks."
+        },
+        {
           "id": "pes-cavus-h0",
           "type": "heading",
           "level": 2,
@@ -26,7 +32,12 @@
         {
           "id": "pes-cavus-p0",
           "type": "paragraph",
-          "text": "Some high-arched feet also load the outside edge of the foot or have ankle weakness and tendon problems. The extent and cause vary; injury and nerve conditions are among the possible contributors."
+          "text": "Some high-arched feet also put more weight on the outer edge of the foot. Others come with ankle weakness or tendon problems."
+        },
+        {
+          "id": "pes-cavus-p0b",
+          "type": "paragraph",
+          "text": "How much this happens, and why, varies from person to person. Past injuries and nerve conditions are among the possible causes."
         },
         {
           "id": "pes-cavus-alignment-h",
@@ -54,15 +65,15 @@
           "type": "list",
           "style": "bullet",
           "items": [
-            "**Pes cavus**: the inner (medial) arch sits higher than usual.",
-            "**Hindfoot varus**: seen from behind, the heel tilts inward.",
-            "**Cavovarus**: the name used when both appear together."
+            "**Pes cavus:** the inner arch sits higher than usual.",
+            "**Hindfoot varus:** seen from behind, the heel tilts inward.",
+            "**Cavovarus:** the name used when both appear together."
           ]
         },
         {
           "id": "pes-cavus-alignment-p2",
           "type": "paragraph",
-          "text": "Look at the forefoot, heel and arch together: the shape of one segment can change how another meets the ground."
+          "text": "Look at the front of the foot, the heel and the arch together. The shape of one part can change how another meets the ground."
         },
         {
           "id": "pes-cavus-compensation-h",
@@ -80,47 +91,57 @@
           "type": "list",
           "style": "numbered",
           "items": [
-            "**The first ray points down.** The first ray is the inner column of the foot, including the big-toe metatarsal. When it is lowered, the inner forefoot meets the ground first.",
-            "**The forefoot sits in valgus.** With its inner side lower, the forefoot is tilted relative to the heel.",
-            "**The heel tilts to compensate.** To bring the outer forefoot down as well, the heel may tilt into varus. This is why forefoot valgus and hindfoot varus can appear together: they describe different parts of the foot."
+            "**The big-toe side drops.** The first ray (the inner column of the foot, ending at the big toe) points downward, so the inner forefoot touches the ground first.",
+            "**The forefoot tilts.** With its inner side lower, the front of the foot sits at an angle to the heel. This is called forefoot valgus.",
+            "**The heel tilts to compensate.** To bring the outer forefoot down as well, the heel may roll inward into varus."
           ]
+        },
+        {
+          "id": "pes-cavus-compensation-p2",
+          "type": "paragraph",
+          "text": "That is why forefoot valgus and hindfoot varus can appear together. They describe different parts of the same foot."
         },
         {
           "id": "pes-cavus-assessment-callout",
           "type": "callout",
           "title": "Flexible or fixed?",
-          "text": "Clinical assessment distinguishes a flexible compensation from a fixed hindfoot position. A clinician may use the Coleman block test to see how the heel responds when first-ray loading is relieved. It helps identify a forefoot-driven contribution; it is not a before-and-after exercise result or a test to interpret from an unlabeled photograph."
+          "text": "A clinician checks whether the heel tilt is a flexible compensation or a fixed position.\n\nOne tool is the Coleman block test: a block takes pressure off the big-toe side, and the clinician watches how the heel responds. It is a clinical test, not an exercise result or something to judge from a photo."
         },
         {
           "id": "pes-cavus-muscles-h",
           "type": "heading",
           "level": 2,
-          "text": "Separate the muscles, not just the muscle groups"
+          "text": "Look at single muscles, not muscle groups"
         },
         {
           "id": "pes-cavus-muscles-p",
           "type": "paragraph",
-          "text": "In a commonly described CMT-related cavovarus pattern, some muscles act relatively strongly compared with others:"
+          "text": "In one well-described pattern (cavovarus linked to CMT, a nerve condition), some muscles pull relatively harder than others:"
         },
         {
           "id": "pes-cavus-muscles-list",
           "type": "list",
           "style": "bullet",
           "items": [
-            "**Relatively stronger:** fibularis longus, which helps lower the first ray, and tibialis posterior, which turns the foot inward (inversion).",
-            "**Relatively weaker:** tibialis anterior and fibularis brevis."
+            "**Pulling harder:** fibularis longus, which pulls the big-toe side down, and tibialis posterior, which turns the foot inward.",
+            "**Pulling less:** tibialis anterior and fibularis brevis."
           ]
         },
         {
           "id": "pes-cavus-actions-p",
           "type": "paragraph",
-          "text": "Fibularis longus and brevis both help evert and plantarflex the foot, but their attachments differ. Treating all the peroneals as one weak group misses that distinction. Tibialis anterior combines dorsiflexion with inversion; tibialis posterior combines plantarflexion with inversion. The arch also relies on intrinsic muscles, plantar fascia and ligaments."
+          "text": "Fibularis longus and brevis are often lumped together as “the peroneals.” Both turn the sole outward and point the foot down, but they attach in different places, so they don’t play the same role here."
+        },
+        {
+          "id": "pes-cavus-actions-p2",
+          "type": "paragraph",
+          "text": "The two tibialis muscles both turn the foot inward. Tibialis anterior also lifts the foot; tibialis posterior also points it down. The arch also relies on the small muscles inside the foot, the plantar fascia and ligaments."
         },
         {
           "id": "pes-cavus-muscles-note",
           "type": "callout",
           "title": "Keep in mind",
-          "text": "This model concerns relative muscle balance in one well-described pattern. It is not proof that every high-arched foot has the same tight or weak muscles."
+          "text": "This describes relative muscle balance in one pattern. It doesn’t mean every high-arched foot has the same tight or weak muscles."
         },
         {
           "id": "pes-cavus-reference",
@@ -137,7 +158,12 @@
         {
           "id": "pes-cavus-p1",
           "type": "paragraph",
-          "text": "Footwear, orthoses, physical therapy, and activity adjustments may be considered before surgery. The choice depends on symptoms, alignment, and function—not on making every arch look the same."
+          "text": "Options before surgery include footwear, orthoses (custom insoles), physical therapy and changes to activity."
+        },
+        {
+          "id": "pes-cavus-p1b",
+          "type": "paragraph",
+          "text": "The right choice depends on symptoms, alignment and function. The goal is not to make every arch look the same."
         },
         {
           "id": "pes-cavus-h2",
@@ -160,7 +186,7 @@
         {
           "id": "pes-cavus-p3",
           "type": "paragraph",
-          "text": "A high arch is not the same as the heel lifting during a squat. Use the Heel Rise guide when heel contact changes; use the ankle sprain guide for recurring ankle injury concerns."
+          "text": "A high arch is not the same as the heel lifting during a squat. Use the Heel Rise guide when heel contact changes, and the ankle sprain guide if your ankle keeps getting injured."
         },
         {
           "id": "pes-cavus-link0",
