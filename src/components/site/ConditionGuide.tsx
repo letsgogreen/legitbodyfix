@@ -351,7 +351,7 @@ export function ConditionGuide({
           {condition.title}
         </h1>
         {condition.summary ? (
-          <p className="mt-6 max-w-[38rem] text-xl leading-[1.6] sm:text-[1.375rem]">
+          <p className="mt-6 max-w-[38rem] text-lg leading-[1.6] sm:text-[1.375rem]">
             {condition.summary}
           </p>
         ) : null}
