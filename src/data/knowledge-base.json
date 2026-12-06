@@ -29,6 +29,55 @@
           "text": "Some high-arched feet also load the outside edge of the foot or have ankle weakness and tendon problems. The extent and cause vary; injury and nerve conditions are among the possible contributors."
         },
         {
+          "id": "pes-cavus-alignment-h",
+          "type": "heading",
+          "level": 2,
+          "text": "A high arch and a varus heel are not the same thing"
+        },
+        {
+          "id": "pes-cavus-alignment-p",
+          "type": "paragraph",
+          "text": "Pes cavus describes a high medial arch; hindfoot varus describes the heel tilting inward. When they occur together, the pattern is called cavovarus. Look at the forefoot, heel and arch together: the shape of one segment can change how another meets the ground."
+        },
+        {
+          "id": "pes-cavus-compensation-h",
+          "type": "heading",
+          "level": 2,
+          "text": "How the forefoot changes the heel"
+        },
+        {
+          "id": "pes-cavus-compensation-p",
+          "type": "paragraph",
+          "text": "A lowered first ray—the inner column containing the first metatarsal—can change the foot’s contact with the ground. The heel may tilt into varus to accommodate the forefoot. This is why forefoot valgus and hindfoot varus can appear together: they describe different parts of the foot. Clinical assessment distinguishes a flexible compensation from a fixed hindfoot position."
+        },
+        {
+          "id": "pes-cavus-muscles-h",
+          "type": "heading",
+          "level": 2,
+          "text": "Separate the muscles, not just the muscle groups"
+        },
+        {
+          "id": "pes-cavus-muscles-p",
+          "type": "paragraph",
+          "text": "In a commonly described CMT-related cavovarus pattern, fibularis longus and tibialis posterior act relatively strongly compared with tibialis anterior and fibularis brevis. Longus contributes to first-ray plantarflexion; posterior tibialis contributes to inversion. This model concerns relative muscle balance, not proof that every high-arched foot has the same tight or weak muscles."
+        },
+        {
+          "id": "pes-cavus-actions-p",
+          "type": "paragraph",
+          "text": "Fibularis longus and brevis both help evert and plantarflex the foot, but their attachments differ. Treating all the peroneals as one weak group misses that distinction. Tibialis anterior combines dorsiflexion with inversion; tibialis posterior combines plantarflexion with inversion. The arch also relies on intrinsic muscles, plantar fascia and ligaments."
+        },
+        {
+          "id": "pes-cavus-assessment-p",
+          "type": "paragraph",
+          "text": "A clinician may use the Coleman block test to see how the heel responds when first-ray loading is relieved. This helps identify a forefoot-driven contribution; it is not a before-and-after exercise result or a test to interpret from an unlabeled photograph."
+        },
+        {
+          "id": "pes-cavus-reference",
+          "type": "button",
+          "label": "Read the clinical background on cavovarus",
+          "url": "https://www.jposna.org/~jposna/index.php/jposna/article/view/461/653"
+        },
+        {
           "id": "pes-cavus-h1",
           "type": "heading",
           "level": 2,
