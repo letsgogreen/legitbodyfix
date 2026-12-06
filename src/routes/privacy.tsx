@@ -14,8 +14,9 @@ function PrivacyPage() {
           can access, support messages and website feedback you send, and basic technical
           information needed to operate and secure the site. The homepage feedback form does not ask
           for your name or email; it records the response, page, device category, and anonymous
-          browser identifier when available. Payment card details are collected and processed by
-          Paddle rather than stored by LegitBodyFix.
+          browser identifier when available. For purchases we keep the checkout email, purchased
+          program, payment amount and currency, and PayPal order and capture identifiers. Payment
+          card details are collected and processed by PayPal rather than stored by LegitBodyFix.
         </p>
         <p>
           Our first-party analytics records the page visited, random browser and per-tab session
@@ -43,8 +44,7 @@ function PrivacyPage() {
         <h2>3. Service providers</h2>
         <p>
           We use service providers to operate LegitBodyFix, including Supabase for authentication,
-          database, and file storage; Paddle for checkout, payments, tax, receipts, and transaction
-          support; Cloudflare for video delivery and infrastructure; Vercel for application hosting
+          database, and file storage; PayPal for checkout, payments, and transaction support; Cloudflare for video delivery and infrastructure; Vercel for application hosting
           and deployment; and OpenStreetMap's Nominatim service for approximate administrative-area
           labels. These providers process data under their own terms and privacy notices.
         </p>
@@ -64,7 +64,7 @@ function PrivacyPage() {
         <p>
           Depending on where you live, you may have rights to request access, correction, deletion,
           restriction, objection, or a copy of personal information. Some records may need to be
-          retained where required by law or to document a transaction. You may also contact Paddle
+          retained where required by law or to document a transaction. You may also contact PayPal
           directly about payment information it controls.
         </p>
       </section>
@@ -80,9 +80,9 @@ function PrivacyPage() {
         <p>
           LegitBodyFix is operated by Song J. For a privacy question or request, email{" "}
           <a href="mailto:thriveinside@protonmail.com">thriveinside@protonmail.com</a>. For
-          information Paddle processes as merchant of record, see{" "}
-          <a href="https://www.paddle.com/legal/privacy" target="_blank" rel="noreferrer">
-            Paddle’s Privacy Notice
+          payment information PayPal processes, see{" "}
+          <a href="https://www.paypal.com/us/legalhub/paypal/privacy-full" target="_blank" rel="noreferrer">
+            PayPal’s Privacy Statement
           </a>
           .
         </p>
