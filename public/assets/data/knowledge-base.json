@@ -51,12 +51,22 @@
           "text": "These terms describe different parts of the foot. They can appear on their own or together."
         },
         {
-          "id": "pes-cavus-alignment-img",
+          "id": "pes-cavus-arch-photo",
           "type": "image",
-          "url": "https://www.legitbodyfix.com/images/conditions/high-arch-varus-heel.svg",
-          "alt": "Two schematic drawings. Left: a foot seen from the inside with a high inner arch, compared with a dashed typical arch height. Right: a right heel seen from behind, tilted inward away from a vertical reference line.",
-          "caption": "Schematic only, not to scale. A photograph alone cannot show the cause or flexibility of either shape.",
-          "source": "",
+          "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Charcot-marie-tooth_foot.jpg",
+          "alt": "Side view of a bare foot with a very high inner arch and curled toes.",
+          "caption": "**High arch, seen from the inside.** This foot belongs to a person with Charcot-Marie-Tooth disease (CMT), which also explains the curled toes.",
+          "source": "[Benefros](https://commons.wikimedia.org/wiki/File:Charcot-marie-tooth_foot.jpg), Wikimedia Commons, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)",
+          "fit": "contain",
+          "aspect": "auto"
+        },
+        {
+          "id": "pes-cavus-heel-photo",
+          "type": "image",
+          "url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/feaf/6300739/c50bac9f9529/IORT_A_1486525_F0002_C.jpg",
+          "alt": "Two photos of a child's lower legs and heels seen from behind while standing, with lines drawn along the leg and heel. On the left the heels tilt inward; on the right they tilt slightly outward.",
+          "caption": "**Varus heel, seen from behind.** Left: the drawn lines show the heels tilting inward. Right: the same child 18 months after surgery, with the heels now tilting slightly outward.",
+          "source": "Sanpera et al., [Acta Orthopaedica 2018](https://doi.org/10.1080/17453674.2018.1486525), Figure 2, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)",
           "fit": "contain",
           "aspect": "auto"
         },
