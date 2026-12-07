@@ -1,17 +1,22 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { HomepageControl } from "@/components/admin/HomepageControl";
-import { AboutControl } from "@/components/admin/AboutControl";
+import { VisualCopyEditor } from "@/components/admin/VisualCopyEditor";
 
 export const Route = createFileRoute("/admin/content")({
   head: () => ({
     meta: [
-      { title: "Homepage control — LegitBodyFix Admin" },
+      { title: "Website content — LegitBodyFix Admin" },
       {
         name: "description",
-        content: "Preview the homepage and manage the live content systems that populate it.",
+        content: "Click text on the homepage and About page to edit it in place.",
       },
       { name: "robots", content: "noindex" },
     ],
   }),
-  component: () => <><HomepageControl adminPrefix="/admin" /><AboutControl /></>,
+  component: () => (
+    <>
+      <VisualCopyEditor />
+      <HomepageControl adminPrefix="/admin" />
+    </>
+  ),
 });

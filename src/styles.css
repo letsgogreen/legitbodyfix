@@ -397,3 +397,34 @@
     right: 16%;
   }
 }
+
+/* Admin visual editor: click-to-edit text (only rendered inside the admin editor). */
+.lbf-editable {
+  cursor: text;
+  border-radius: 2px;
+  outline: 1.5px dashed oklch(0.6 0.17 255 / 0.45);
+  outline-offset: 3px;
+  transition: outline-color 120ms ease, background-color 120ms ease;
+}
+.lbf-editable:hover,
+.lbf-editable:focus-visible {
+  outline: 2px solid oklch(0.55 0.2 255);
+  background-color: oklch(0.6 0.17 255 / 0.08);
+}
+.lbf-editable-dirty {
+  outline: 2px solid oklch(0.75 0.16 75);
+  background-color: oklch(0.9 0.14 90 / 0.35);
+}
+.lbf-editable-active,
+.lbf-editable-active:hover {
+  outline: 2px solid oklch(0.55 0.2 255);
+  background-color: oklch(1 0 0 / 0.6);
+  cursor: text;
+}
+.lbf-editable-placeholder {
+  font-style: italic;
+  opacity: 0.5;
+}
+.lbf-editor-canvas header.sticky {
+  position: relative;
+}
