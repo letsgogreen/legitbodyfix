@@ -3,6 +3,8 @@ import { z } from "zod";
 
 const Verification = z.object({
   emailHash: z.string().regex(/^[a-f0-9]{64}$/),
+  // The library page the visitor was reading when they signed up.
+  sourcePath: z.string().startsWith("/").max(300).optional(),
 });
 
 export const Route = createFileRoute("/api/recipe-library-leads")({
@@ -35,7 +37,7 @@ export const Route = createFileRoute("/api/recipe-library-leads")({
           .upsert(
             {
               email,
-              source_path: "/library-access",
+              source_path: parsed.sourcePath ?? "/library-access",
               updated_at: new Date().toISOString(),
             },
             { onConflict: "email" },

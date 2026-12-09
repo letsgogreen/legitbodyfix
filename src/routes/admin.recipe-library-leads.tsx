@@ -16,6 +16,11 @@ function RecipeLibraryLeadsPage() {
   const [leads, setLeads] = useState<Lead[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const topSources = Object.entries(
+    leads.reduce<Record<string, number>>((all, lead) => ({ ...all, [lead.source_path]: (all[lead.source_path] ?? 0) + 1 }), {}),
+  )
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 12);
   useEffect(() => {
     void getRecipeLibraryLeads()
       .then(({ leads: rows }) => setLeads(rows))
@@ -24,10 +29,19 @@ function RecipeLibraryLeadsPage() {
   }, []);
   return (
     <div className="mx-auto max-w-6xl p-4 sm:p-6 lg:p-8">
-      <FootCheckLeads />
-      <PageHead title="Recipe library leads" meta={loading ? "Loading email captures" : `${leads.length} unique email captures`} />
+      <PageHead title="Free library sign-ups" meta={loading ? "Loading email captures" : `${leads.length} unique email captures`} />
+      {topSources.length > 0 ? (
+        <Panel className="mt-6 p-4 sm:p-5">
+          <p className="text-xs font-bold uppercase tracking-wide text-muted-foreground">Where sign-ups started</p>
+          <div className="mt-3 flex flex-wrap gap-2">
+            {topSources.map(([source, count]) => (
+              <Tag key={source}>{`${source} · ${count}`}</Tag>
+            ))}
+          </div>
+        </Panel>
+      ) : null}
       {error ? <Panel className="mt-6 border-destructive p-4 text-sm text-destructive">{error}</Panel> : null}
-      {!error && !loading && leads.length === 0 ? <Panel className="mt-6 p-8 text-center text-sm text-muted-foreground">No recipe-library emails have been captured yet.</Panel> : null}
+      {!error && !loading && leads.length === 0 ? <Panel className="mt-6 p-8 text-center text-sm text-muted-foreground">No free library sign-ups yet.</Panel> : null}
       <div className="mt-6 space-y-3">
         {leads.map((lead) => (
           <Panel key={lead.id} className="flex flex-wrap items-center gap-3 p-4 sm:p-5">
@@ -36,6 +50,9 @@ function RecipeLibraryLeadsPage() {
             <time className="text-xs text-muted-foreground" dateTime={lead.updated_at}>Last opened {new Date(lead.updated_at).toLocaleString()}</time>
           </Panel>
         ))}
+      </div>
+      <div className="mt-14">
+        <FootCheckLeads />
       </div>
     </div>
   );

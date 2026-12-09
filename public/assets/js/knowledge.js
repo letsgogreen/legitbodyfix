@@ -45,6 +45,29 @@ import { muscleRegion, muscleInRegion, muscleFunctionalRoles, muscleSectionGroup
   var activeCarePath = "all";
   var data = { conditions: [], muscles: [], recipes: [] };
   var videos = [];
+  // null while unknown; the check never hides content when it fails.
+  var libraryAccess = null;
+
+  function createLibraryGate(type) {
+    var gate = element("aside", "library-gate");
+    var lockedItems = {
+      muscles: ["Origin and insertion", "Movement relationships: synergists, antagonists, stabilizers"],
+      conditions: ["Areas involved and what to notice", "Muscles that are often restricted or underactive"],
+      recipes: ["Full exercise steps and cues", "Related muscles"]
+    }[type] || [];
+    var list = element("ul", "library-gate-list");
+    lockedItems.forEach(function (text) { list.appendChild(element("li", "", text)); });
+    var link = element("a", "library-gate-button", "Unlock free access");
+    link.href = "/library-access?next=" + encodeURIComponent(window.location.pathname + window.location.search);
+    gate.append(
+      element("p", "detail-kicker", "Free member access"),
+      element("h3", "", "Keep reading for free."),
+      element("p", "", "Verify your email once to open the full muscle dictionary, corrective exercise recipes, and condition guides. No password, no payment."),
+      list,
+      link
+    );
+    return gate;
+  }
 
   function normalizedAnatomyName(value) {
     return String(value || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
@@ -909,8 +932,13 @@ import { muscleRegion, muscleInRegion, muscleFunctionalRoles, muscleSectionGroup
       });
       related.append(relatedHeading, relatedGrid);
     }
+    // Free member library: without access, attachments, detail fields and movement
+    // relationships are replaced by a free email signup prompt.
+    var locked = libraryAccess === false;
+    if (locked) list.remove();
     detailContent.replaceChildren(body);
-    if (type === "muscles") detailContent.appendChild(createMovementRelationships(item));
+    if (locked) detailContent.appendChild(createLibraryGate(type));
+    else if (type === "muscles") detailContent.appendChild(createMovementRelationships(item));
     if (conditionNextSteps) detailContent.appendChild(conditionNextSteps);
     if (related) detailContent.appendChild(related);
     directory.hidden = true;
@@ -1663,6 +1691,11 @@ import { muscleRegion, muscleInRegion, muscleFunctionalRoles, muscleSectionGroup
   document.getElementById("detailBack").addEventListener("click", function () { showDirectory(); });
   window.addEventListener("popstate", openFromUrl);
 
+  var accessCheck = fetch("/api/library-access/status", { cache: "no-store", credentials: "same-origin" })
+    .then(function (response) { return response.ok ? response.json() : { access: true }; })
+    .then(function (body) { libraryAccess = body && body.access === true; })
+    .catch(function () { libraryAccess = true; });
+
   Promise.all([
     fetch("assets/data/knowledge-base.json", { cache: "no-cache" }),
     fetch("assets/data/videos.json", { cache: "no-cache" })
@@ -1680,8 +1713,10 @@ import { muscleRegion, muscleInRegion, muscleFunctionalRoles, muscleSectionGroup
       updateTypeCounts();
       renderAtlas();
       render();
-      openFromUrl();
-      document.documentElement.removeAttribute("data-muscle-loading");
+      return accessCheck.then(function () {
+        openFromUrl();
+        document.documentElement.removeAttribute("data-muscle-loading");
+      });
     })
     .catch(function () {
       if (new URLSearchParams(window.location.search).get("type") === "muscles") selectType("muscles");

@@ -160,3 +160,12 @@
   .condition-next-steps { padding-top: 34px; }
   .condition-next-card { padding: 22px; }
 }
+
+/* Free member library gate */
+.library-gate { margin: 32px 0; padding: 28px; border: 1px solid #161812; background: #fffef9; max-width: 720px; }
+.library-gate h3 { margin: 8px 0 10px; font-size: 1.6rem; font-weight: 800; letter-spacing: -0.03em; }
+.library-gate p { color: #60635a; line-height: 1.6; }
+.library-gate-list { margin: 18px 0 0; padding: 14px 0 0; border-top: 1px solid #d5d6ca; list-style: none; }
+.library-gate-list li { padding: 4px 0 4px 22px; position: relative; color: #60635a; font-size: 0.92rem; }
+.library-gate-list li::before { content: "🔒"; position: absolute; left: 0; font-size: 0.75rem; top: 6px; }
+.library-gate-button { display: inline-flex; align-items: center; min-height: 48px; margin-top: 22px; padding: 0 20px; background: #d5fb60; color: #161812; font-weight: 700; text-decoration: none; border-radius: 2px; }

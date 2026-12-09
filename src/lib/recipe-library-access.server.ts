@@ -16,25 +16,30 @@ export function recipeLibraryCookie() {
   return `${cookieName}=${expires}.${signature(expires)}; Path=/; Max-Age=${maxAge}; HttpOnly; Secure; SameSite=Lax`;
 }
 
+/** True when the request carries a valid signed library-access cookie. */
+export function hasLibraryAccessCookie(headers: Headers) {
+  const cookie = headers.get("cookie") ?? "";
+  const match = cookie.match(/(?:^|;\s*)lbf_recipe_access=(\d+)\.([a-f0-9]{64})(?:;|$)/);
+  return Boolean(
+    match &&
+    Number(match[1]) > Math.floor(Date.now() / 1000) &&
+    timingSafeEqual(Buffer.from(match[2]!, "hex"), Buffer.from(signature(match[1]!), "hex")),
+  );
+}
+
+/** True when the request has the cookie or a verified Supabase session token. */
+export async function hasLibraryAccess(headers: Headers) {
+  if (hasLibraryAccessCookie(headers)) return true;
+  const token = headers.get("authorization")?.match(/^Bearer (\S+)$/i)?.[1];
+  if (!token) return false;
+  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+  const { data, error } = await supabaseAdmin.auth.getUser(token);
+  return Boolean(!error && data.user?.email && data.user.email_confirmed_at);
+}
+
 export async function requireRecipeLibraryAccess() {
   setResponseHeader("Cache-Control", "private, no-store");
   const { headers } = getRequest();
-  const cookie = headers.get("cookie") ?? "";
-  const match = cookie.match(/(?:^|;\s*)lbf_recipe_access=(\d+)\.([a-f0-9]{64})(?:;|$)/);
-  if (
-    match &&
-    Number(match[1]) > Math.floor(Date.now() / 1000) &&
-    timingSafeEqual(Buffer.from(match[2], "hex"), Buffer.from(signature(match[1]), "hex"))
-  ) {
-    return;
-  }
-
-  const token = headers.get("authorization")?.match(/^Bearer (\S+)$/i)?.[1];
-  if (token) {
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { data, error } = await supabaseAdmin.auth.getUser(token);
-    if (!error && data.user?.email && data.user.email_confirmed_at) return;
-  }
-
+  if (await hasLibraryAccess(headers)) return;
   throw redirect({ to: "/library-access", search: {} });
 }
