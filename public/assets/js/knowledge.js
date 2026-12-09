@@ -51,8 +51,8 @@ import { muscleRegion, muscleInRegion, muscleFunctionalRoles, muscleSectionGroup
   function createLibraryGate(type) {
     var gate = element("aside", "library-gate");
     var lockedItems = {
-      muscles: ["Origin and insertion", "Movement relationships: synergists, antagonists, stabilizers"],
-      conditions: ["Areas involved and what to notice", "Muscles that are often restricted or underactive"],
+      muscles: ["Origin and insertion", "Movement functions", "Movement relationships: synergists, antagonists, stabilizers"],
+      conditions: ["Areas involved and what to notice", "Muscles that are often restricted or underactive", "Next steps and related guides"],
       recipes: ["Full exercise steps and cues", "Related muscles"]
     }[type] || [];
     var list = element("ul", "library-gate-list");
@@ -932,10 +932,15 @@ import { muscleRegion, muscleInRegion, muscleFunctionalRoles, muscleSectionGroup
       });
       related.append(relatedHeading, relatedGrid);
     }
-    // Free member library: without access, attachments, detail fields and movement
-    // relationships are replaced by a free email signup prompt.
+    // Free member library: without access, only the title, summary and image show;
+    // the details are replaced by a free email sign-up prompt.
     var locked = libraryAccess === false;
-    if (locked) list.remove();
+    if (locked) {
+      // Full lock: keep the title, summary and image; hide every detail section.
+      list.remove();
+      Array.prototype.forEach.call(facts.querySelectorAll(".detail-movement-functions, .detail-facts-heading"), function (node) { node.remove(); });
+      conditionNextSteps = null;
+    }
     detailContent.replaceChildren(body);
     if (locked) detailContent.appendChild(createLibraryGate(type));
     else if (type === "muscles") detailContent.appendChild(createMovementRelationships(item));

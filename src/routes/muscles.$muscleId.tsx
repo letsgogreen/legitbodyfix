@@ -89,19 +89,17 @@ function MuscleDetail() {
             </h1>
             <p className="mt-6 text-lg leading-relaxed text-muted-foreground">{muscle.actions}</p>
 
-            <dl className="mt-10 divide-y divide-border border-y border-border">
-              {access === "granted" ? (
-                <>
-                  <DetailTerm term="Origin" description={muscle.origin} />
-                  <DetailTerm term="Insertion" description={muscle.insertion} />
-                </>
-              ) : null}
-              <DetailTerm term="Primary actions" description={muscle.actions} />
-            </dl>
+            {access === "granted" ? (
+              <dl className="mt-10 divide-y divide-border border-y border-border">
+                <DetailTerm term="Origin" description={muscle.origin} />
+                <DetailTerm term="Insertion" description={muscle.insertion} />
+                <DetailTerm term="Primary actions" description={muscle.actions} />
+              </dl>
+            ) : null}
             {access === "locked" ? (
               <LibraryGate
                 next={`/muscles/${muscle.id}`}
-                locked={["Origin", "Insertion", "Movement relationships"]}
+                locked={["Origin and insertion", "Primary actions", "Movement relationships"]}
                 className="mt-8"
               />
             ) : null}

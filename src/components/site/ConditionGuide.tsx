@@ -3,7 +3,8 @@ import { FootCheckCta, footCheckConditionSlugs } from "@/components/site/FootChe
 import { LibraryGate } from "@/components/site/LibraryGate";
 import { useLibraryAccess } from "@/lib/useLibraryAccess";
 
-const CONDITION_PREVIEW_SECTIONS = 1;
+// Only the title and summary are public; everything else opens after free sign-up.
+const CONDITION_PREVIEW_SECTIONS = 0;
 import { Link } from "@tanstack/react-router";
 import { AlertTriangle, ArrowRight, ArrowUpRight, Info } from "lucide-react";
 import { RecipeBlockContent } from "@/components/recipes/RecipeBlockContent";
@@ -322,8 +323,7 @@ export function ConditionGuide({
   const { intro, sections } = toSections(allBlocks);
   const minutes = readingMinutes(condition, allBlocks);
   const access = useLibraryAccess();
-  // Free preview: the introduction and first section stay public (and indexable);
-  // the rest opens after free email verification.
+  const unlocked = access === "granted";
   const visibleSections =
     access === "granted" ? sections : sections.slice(0, CONDITION_PREVIEW_SECTIONS);
   const lockedSections = access === "locked" ? sections.slice(CONDITION_PREVIEW_SECTIONS) : [];
@@ -450,7 +450,11 @@ export function ConditionGuide({
               <p className="mb-4 font-mono text-[11px] font-bold uppercase tracking-[0.14em]">
                 At a glance
               </p>
-              {facts}
+              {unlocked ? (
+                facts
+              ) : (
+                <p className="text-sm text-muted-foreground">Unlocks with free access.</p>
+              )}
             </div>
             {sections.length > 1 && (
               <nav aria-label="On this page" className="hidden lg:block">
@@ -507,7 +511,7 @@ export function ConditionGuide({
               </ol>
             </details>
           )}
-          {intro.length > 0 && (
+          {unlocked && intro.length > 0 && (
             <div className="mb-16">
               <Blocks blocks={intro} />
             </div>
