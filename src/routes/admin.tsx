@@ -59,7 +59,7 @@ const nav: NavItem[] = [
   { to: "/admin/conditions", label: "Conditions", icon: NotebookPen },
   { to: "/admin/customers", label: "Customers & access", icon: Users },
   { to: "/admin/feedback", label: "Website feedback", icon: MessageSquareText },
-  { to: "/admin/recipe-library-leads", label: "Recipe library leads", icon: MailOpen },
+  { to: "/admin/recipe-library-leads", label: "Leads", icon: MailOpen },
   { to: "/admin/content", label: "Website content", icon: PanelsTopLeft },
 ];
 

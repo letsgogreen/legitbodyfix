@@ -1,4 +1,5 @@
 import { useEffect, useState, type ReactNode } from "react";
+import { FootCheckCta, footCheckConditionSlugs } from "@/components/site/FootCheckCta";
 import { Link } from "@tanstack/react-router";
 import { AlertTriangle, ArrowRight, ArrowUpRight, Info } from "lucide-react";
 import { RecipeBlockContent } from "@/components/recipes/RecipeBlockContent";
@@ -530,6 +531,9 @@ export function ConditionGuide({
                 View related program <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </a>
             ))}
+          {footCheckConditionSlugs.has(condition.id) ? (
+            <FootCheckCta from={`/conditions/${condition.id}`} className="mt-16" />
+          ) : null}
         </article>
       </div>
     </>

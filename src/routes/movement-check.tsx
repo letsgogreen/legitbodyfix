@@ -5,6 +5,7 @@ import { SiteFooter } from "@/components/site/SiteFooter";
 import { StartingPrograms } from "@/components/site/StartingPrograms";
 import { RegionThumbnail } from "@/components/site/RegionThumbnail";
 import { LearnNav } from "@/components/site/LearnNav";
+import { FootCheckCta } from "@/components/site/FootCheckCta";
 import { listRegionMuscleGroups } from "@/lib/region-muscle-groups.functions";
 import { listRegionRecipes } from "@/lib/recipes.functions";
 import {
@@ -153,6 +154,12 @@ function MovementCheck() {
             </nav>
           </div>
         </section>
+
+        {region.slug === "ankle-foot" && (
+          <div className="mx-auto max-w-7xl px-5 py-10 lg:px-8">
+            <FootCheckCta from="/movement-check?region=ankle-foot" />
+          </div>
+        )}
 
         <section className="border-b border-border bg-secondary/35">
           <div className="mx-auto grid max-w-7xl gap-10 px-5 py-14 lg:grid-cols-[0.33fr_1fr] lg:px-8 lg:py-20">

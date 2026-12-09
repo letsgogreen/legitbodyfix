@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AdminRouteImport } from './routes/admin'
+import { Route as FootCheckRouteImport } from './routes/foot-check'
 import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
 import { Route as LibraryRouteImport } from './routes/library'
 import { Route as LibraryAccessRouteImport } from './routes/library-access'
@@ -38,6 +39,7 @@ import { Route as AdminProgramsRouteImport } from './routes/admin.programs'
 import { Route as AdminRecipeLibraryLeadsRouteImport } from './routes/admin.recipe-library-leads'
 import { Route as ApiCloudflareStreamWebhookRouteImport } from './routes/api/cloudflare-stream-webhook'
 import { Route as ApiFeedbackRouteImport } from './routes/api.feedback'
+import { Route as ApiFootCheckLeadsRouteImport } from './routes/api.foot-check-leads'
 import { Route as ApiRecipeLibraryLeadsRouteImport } from './routes/api.recipe-library-leads'
 import { Route as CheckoutCompleteRouteImport } from './routes/checkout.complete'
 import { Route as ConditionsIndexRouteImport } from './routes/conditions.index'
@@ -83,6 +85,11 @@ const AboutRoute = AboutRouteImport.update({
 const AdminRoute = AdminRouteImport.update({
   id: '/admin',
   path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FootCheckRoute = FootCheckRouteImport.update({
+  id: '/foot-check',
+  path: '/foot-check',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ForgotPasswordRoute = ForgotPasswordRouteImport.update({
@@ -214,6 +221,11 @@ const ApiCloudflareStreamWebhookRoute =
 const ApiFeedbackRoute = ApiFeedbackRouteImport.update({
   id: '/api/feedback',
   path: '/api/feedback',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiFootCheckLeadsRoute = ApiFootCheckLeadsRouteImport.update({
+  id: '/api/foot-check-leads',
+  path: '/api/foot-check-leads',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiRecipeLibraryLeadsRoute = ApiRecipeLibraryLeadsRouteImport.update({
@@ -379,6 +391,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/admin': typeof AdminRouteWithChildren
+  '/foot-check': typeof FootCheckRoute
   '/forgot-password': typeof ForgotPasswordRoute
   '/library': typeof LibraryRouteWithChildren
   '/library-access': typeof LibraryAccessRoute
@@ -404,6 +417,7 @@ export interface FileRoutesByFullPath {
   '/admin/recipe-library-leads': typeof AdminRecipeLibraryLeadsRoute
   '/api/cloudflare-stream-webhook': typeof ApiCloudflareStreamWebhookRoute
   '/api/feedback': typeof ApiFeedbackRoute
+  '/api/foot-check-leads': typeof ApiFootCheckLeadsRoute
   '/api/recipe-library-leads': typeof ApiRecipeLibraryLeadsRoute
   '/checkout/complete': typeof CheckoutCompleteRoute
   '/conditions/$slug': typeof ConditionsSlugRoute
@@ -440,6 +454,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/foot-check': typeof FootCheckRoute
   '/forgot-password': typeof ForgotPasswordRoute
   '/library-access': typeof LibraryAccessRoute
   '/login': typeof LoginRoute
@@ -462,6 +477,7 @@ export interface FileRoutesByTo {
   '/admin/recipe-library-leads': typeof AdminRecipeLibraryLeadsRoute
   '/api/cloudflare-stream-webhook': typeof ApiCloudflareStreamWebhookRoute
   '/api/feedback': typeof ApiFeedbackRoute
+  '/api/foot-check-leads': typeof ApiFootCheckLeadsRoute
   '/api/recipe-library-leads': typeof ApiRecipeLibraryLeadsRoute
   '/checkout/complete': typeof CheckoutCompleteRoute
   '/conditions/$slug': typeof ConditionsSlugRoute
@@ -500,6 +516,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/admin': typeof AdminRouteWithChildren
+  '/foot-check': typeof FootCheckRoute
   '/forgot-password': typeof ForgotPasswordRoute
   '/library': typeof LibraryRouteWithChildren
   '/library-access': typeof LibraryAccessRoute
@@ -525,6 +542,7 @@ export interface FileRoutesById {
   '/admin/recipe-library-leads': typeof AdminRecipeLibraryLeadsRoute
   '/api/cloudflare-stream-webhook': typeof ApiCloudflareStreamWebhookRoute
   '/api/feedback': typeof ApiFeedbackRoute
+  '/api/foot-check-leads': typeof ApiFootCheckLeadsRoute
   '/api/recipe-library-leads': typeof ApiRecipeLibraryLeadsRoute
   '/checkout/complete': typeof CheckoutCompleteRoute
   '/conditions/$slug': typeof ConditionsSlugRoute
@@ -564,6 +582,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/admin'
+    | '/foot-check'
     | '/forgot-password'
     | '/library'
     | '/library-access'
@@ -589,6 +608,7 @@ export interface FileRouteTypes {
     | '/admin/recipe-library-leads'
     | '/api/cloudflare-stream-webhook'
     | '/api/feedback'
+    | '/api/foot-check-leads'
     | '/api/recipe-library-leads'
     | '/checkout/complete'
     | '/conditions/$slug'
@@ -625,6 +645,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/about'
+    | '/foot-check'
     | '/forgot-password'
     | '/library-access'
     | '/login'
@@ -647,6 +668,7 @@ export interface FileRouteTypes {
     | '/admin/recipe-library-leads'
     | '/api/cloudflare-stream-webhook'
     | '/api/feedback'
+    | '/api/foot-check-leads'
     | '/api/recipe-library-leads'
     | '/checkout/complete'
     | '/conditions/$slug'
@@ -684,6 +706,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/admin'
+    | '/foot-check'
     | '/forgot-password'
     | '/library'
     | '/library-access'
@@ -709,6 +732,7 @@ export interface FileRouteTypes {
     | '/admin/recipe-library-leads'
     | '/api/cloudflare-stream-webhook'
     | '/api/feedback'
+    | '/api/foot-check-leads'
     | '/api/recipe-library-leads'
     | '/checkout/complete'
     | '/conditions/$slug'
@@ -747,6 +771,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   AdminRoute: typeof AdminRouteWithChildren
+  FootCheckRoute: typeof FootCheckRoute
   ForgotPasswordRoute: typeof ForgotPasswordRoute
   LibraryRoute: typeof LibraryRouteWithChildren
   LibraryAccessRoute: typeof LibraryAccessRoute
@@ -762,6 +787,7 @@ export interface RootRouteChildren {
   Ver1Route: typeof Ver1RouteWithChildren
   ApiCloudflareStreamWebhookRoute: typeof ApiCloudflareStreamWebhookRoute
   ApiFeedbackRoute: typeof ApiFeedbackRoute
+  ApiFootCheckLeadsRoute: typeof ApiFootCheckLeadsRoute
   ApiRecipeLibraryLeadsRoute: typeof ApiRecipeLibraryLeadsRoute
   CheckoutCompleteRoute: typeof CheckoutCompleteRoute
   ConditionsSlugRoute: typeof ConditionsSlugRoute
@@ -801,6 +827,13 @@ declare module '@tanstack/react-router' {
       path: '/admin'
       fullPath: '/admin'
       preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/foot-check': {
+      id: '/foot-check'
+      path: '/foot-check'
+      fullPath: '/foot-check'
+      preLoaderRoute: typeof FootCheckRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/forgot-password': {
@@ -983,6 +1016,13 @@ declare module '@tanstack/react-router' {
       path: '/api/feedback'
       fullPath: '/api/feedback'
       preLoaderRoute: typeof ApiFeedbackRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/foot-check-leads': {
+      id: '/api/foot-check-leads'
+      path: '/api/foot-check-leads'
+      fullPath: '/api/foot-check-leads'
+      preLoaderRoute: typeof ApiFootCheckLeadsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/recipe-library-leads': {
@@ -1305,6 +1345,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   AdminRoute: AdminRouteWithChildren,
+  FootCheckRoute: FootCheckRoute,
   ForgotPasswordRoute: ForgotPasswordRoute,
   LibraryRoute: LibraryRouteWithChildren,
   LibraryAccessRoute: LibraryAccessRoute,
@@ -1320,6 +1361,7 @@ const rootRouteChildren: RootRouteChildren = {
   Ver1Route: Ver1RouteWithChildren,
   ApiCloudflareStreamWebhookRoute: ApiCloudflareStreamWebhookRoute,
   ApiFeedbackRoute: ApiFeedbackRoute,
+  ApiFootCheckLeadsRoute: ApiFootCheckLeadsRoute,
   ApiRecipeLibraryLeadsRoute: ApiRecipeLibraryLeadsRoute,
   CheckoutCompleteRoute: CheckoutCompleteRoute,
   ConditionsSlugRoute: ConditionsSlugRoute,
