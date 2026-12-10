@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AdminRouteImport } from './routes/admin'
+import { Route as FootCheckRouteImport } from './routes/foot-check'
 import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
 import { Route as LibraryRouteImport } from './routes/library'
 import { Route as LibraryAccessRouteImport } from './routes/library-access'
@@ -38,6 +39,7 @@ import { Route as AdminProgramsRouteImport } from './routes/admin.programs'
 import { Route as AdminRecipeLibraryLeadsRouteImport } from './routes/admin.recipe-library-leads'
 import { Route as ApiCloudflareStreamWebhookRouteImport } from './routes/api/cloudflare-stream-webhook'
 import { Route as ApiFeedbackRouteImport } from './routes/api.feedback'
+import { Route as ApiFootCheckLeadsRouteImport } from './routes/api.foot-check-leads'
 import { Route as ApiRecipeLibraryLeadsRouteImport } from './routes/api.recipe-library-leads'
 import { Route as CheckoutCompleteRouteImport } from './routes/checkout.complete'
 import { Route as ConditionsIndexRouteImport } from './routes/conditions.index'
@@ -62,6 +64,7 @@ import { Route as AdminRecipesImportRouteImport } from './routes/admin.recipes.i
 import { Route as AdminRecipesScrapeRouteImport } from './routes/admin.recipes.scrape'
 import { Route as ApiAnalyticsPageViewRouteImport } from './routes/api.analytics.page-view'
 import { Route as ApiAnalyticsProgramFunnelRouteImport } from './routes/api.analytics.program-funnel'
+import { Route as ApiLibraryAccessStatusRouteImport } from './routes/api.library-access.status'
 import { Route as ApiPaypalConfigRouteImport } from './routes/api.paypal.config'
 import { Route as ApiPublicPaddleWebhookRouteImport } from './routes/api.public.paddle-webhook'
 import { Route as Ver1AdminSplatRouteImport } from './routes/ver1.admin.$'
@@ -83,6 +86,11 @@ const AboutRoute = AboutRouteImport.update({
 const AdminRoute = AdminRouteImport.update({
   id: '/admin',
   path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FootCheckRoute = FootCheckRouteImport.update({
+  id: '/foot-check',
+  path: '/foot-check',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ForgotPasswordRoute = ForgotPasswordRouteImport.update({
@@ -216,6 +224,11 @@ const ApiFeedbackRoute = ApiFeedbackRouteImport.update({
   path: '/api/feedback',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiFootCheckLeadsRoute = ApiFootCheckLeadsRouteImport.update({
+  id: '/api/foot-check-leads',
+  path: '/api/foot-check-leads',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiRecipeLibraryLeadsRoute = ApiRecipeLibraryLeadsRouteImport.update({
   id: '/api/recipe-library-leads',
   path: '/api/recipe-library-leads',
@@ -337,6 +350,11 @@ const ApiAnalyticsProgramFunnelRoute =
     path: '/api/analytics/program-funnel',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiLibraryAccessStatusRoute = ApiLibraryAccessStatusRouteImport.update({
+  id: '/api/library-access/status',
+  path: '/api/library-access/status',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPaypalConfigRoute = ApiPaypalConfigRouteImport.update({
   id: '/api/paypal/config',
   path: '/api/paypal/config',
@@ -379,6 +397,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/admin': typeof AdminRouteWithChildren
+  '/foot-check': typeof FootCheckRoute
   '/forgot-password': typeof ForgotPasswordRoute
   '/library': typeof LibraryRouteWithChildren
   '/library-access': typeof LibraryAccessRoute
@@ -404,6 +423,7 @@ export interface FileRoutesByFullPath {
   '/admin/recipe-library-leads': typeof AdminRecipeLibraryLeadsRoute
   '/api/cloudflare-stream-webhook': typeof ApiCloudflareStreamWebhookRoute
   '/api/feedback': typeof ApiFeedbackRoute
+  '/api/foot-check-leads': typeof ApiFootCheckLeadsRoute
   '/api/recipe-library-leads': typeof ApiRecipeLibraryLeadsRoute
   '/checkout/complete': typeof CheckoutCompleteRoute
   '/conditions/$slug': typeof ConditionsSlugRoute
@@ -427,6 +447,7 @@ export interface FileRoutesByFullPath {
   '/admin/recipes/scrape': typeof AdminRecipesScrapeRoute
   '/api/analytics/page-view': typeof ApiAnalyticsPageViewRoute
   '/api/analytics/program-funnel': typeof ApiAnalyticsProgramFunnelRoute
+  '/api/library-access/status': typeof ApiLibraryAccessStatusRoute
   '/api/paypal/config': typeof ApiPaypalConfigRoute
   '/api/public/paddle-webhook': typeof ApiPublicPaddleWebhookRoute
   '/ver1/admin/$': typeof Ver1AdminSplatRoute
@@ -440,6 +461,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/foot-check': typeof FootCheckRoute
   '/forgot-password': typeof ForgotPasswordRoute
   '/library-access': typeof LibraryAccessRoute
   '/login': typeof LoginRoute
@@ -462,6 +484,7 @@ export interface FileRoutesByTo {
   '/admin/recipe-library-leads': typeof AdminRecipeLibraryLeadsRoute
   '/api/cloudflare-stream-webhook': typeof ApiCloudflareStreamWebhookRoute
   '/api/feedback': typeof ApiFeedbackRoute
+  '/api/foot-check-leads': typeof ApiFootCheckLeadsRoute
   '/api/recipe-library-leads': typeof ApiRecipeLibraryLeadsRoute
   '/checkout/complete': typeof CheckoutCompleteRoute
   '/conditions/$slug': typeof ConditionsSlugRoute
@@ -485,6 +508,7 @@ export interface FileRoutesByTo {
   '/admin/recipes/scrape': typeof AdminRecipesScrapeRoute
   '/api/analytics/page-view': typeof ApiAnalyticsPageViewRoute
   '/api/analytics/program-funnel': typeof ApiAnalyticsProgramFunnelRoute
+  '/api/library-access/status': typeof ApiLibraryAccessStatusRoute
   '/api/paypal/config': typeof ApiPaypalConfigRoute
   '/api/public/paddle-webhook': typeof ApiPublicPaddleWebhookRoute
   '/ver1/admin/$': typeof Ver1AdminSplatRoute
@@ -500,6 +524,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/admin': typeof AdminRouteWithChildren
+  '/foot-check': typeof FootCheckRoute
   '/forgot-password': typeof ForgotPasswordRoute
   '/library': typeof LibraryRouteWithChildren
   '/library-access': typeof LibraryAccessRoute
@@ -525,6 +550,7 @@ export interface FileRoutesById {
   '/admin/recipe-library-leads': typeof AdminRecipeLibraryLeadsRoute
   '/api/cloudflare-stream-webhook': typeof ApiCloudflareStreamWebhookRoute
   '/api/feedback': typeof ApiFeedbackRoute
+  '/api/foot-check-leads': typeof ApiFootCheckLeadsRoute
   '/api/recipe-library-leads': typeof ApiRecipeLibraryLeadsRoute
   '/checkout/complete': typeof CheckoutCompleteRoute
   '/conditions/$slug': typeof ConditionsSlugRoute
@@ -548,6 +574,7 @@ export interface FileRoutesById {
   '/admin/recipes/scrape': typeof AdminRecipesScrapeRoute
   '/api/analytics/page-view': typeof ApiAnalyticsPageViewRoute
   '/api/analytics/program-funnel': typeof ApiAnalyticsProgramFunnelRoute
+  '/api/library-access/status': typeof ApiLibraryAccessStatusRoute
   '/api/paypal/config': typeof ApiPaypalConfigRoute
   '/api/public/paddle-webhook': typeof ApiPublicPaddleWebhookRoute
   '/ver1/admin/$': typeof Ver1AdminSplatRoute
@@ -564,6 +591,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/admin'
+    | '/foot-check'
     | '/forgot-password'
     | '/library'
     | '/library-access'
@@ -589,6 +617,7 @@ export interface FileRouteTypes {
     | '/admin/recipe-library-leads'
     | '/api/cloudflare-stream-webhook'
     | '/api/feedback'
+    | '/api/foot-check-leads'
     | '/api/recipe-library-leads'
     | '/checkout/complete'
     | '/conditions/$slug'
@@ -612,6 +641,7 @@ export interface FileRouteTypes {
     | '/admin/recipes/scrape'
     | '/api/analytics/page-view'
     | '/api/analytics/program-funnel'
+    | '/api/library-access/status'
     | '/api/paypal/config'
     | '/api/public/paddle-webhook'
     | '/ver1/admin/$'
@@ -625,6 +655,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/about'
+    | '/foot-check'
     | '/forgot-password'
     | '/library-access'
     | '/login'
@@ -647,6 +678,7 @@ export interface FileRouteTypes {
     | '/admin/recipe-library-leads'
     | '/api/cloudflare-stream-webhook'
     | '/api/feedback'
+    | '/api/foot-check-leads'
     | '/api/recipe-library-leads'
     | '/checkout/complete'
     | '/conditions/$slug'
@@ -670,6 +702,7 @@ export interface FileRouteTypes {
     | '/admin/recipes/scrape'
     | '/api/analytics/page-view'
     | '/api/analytics/program-funnel'
+    | '/api/library-access/status'
     | '/api/paypal/config'
     | '/api/public/paddle-webhook'
     | '/ver1/admin/$'
@@ -684,6 +717,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/admin'
+    | '/foot-check'
     | '/forgot-password'
     | '/library'
     | '/library-access'
@@ -709,6 +743,7 @@ export interface FileRouteTypes {
     | '/admin/recipe-library-leads'
     | '/api/cloudflare-stream-webhook'
     | '/api/feedback'
+    | '/api/foot-check-leads'
     | '/api/recipe-library-leads'
     | '/checkout/complete'
     | '/conditions/$slug'
@@ -732,6 +767,7 @@ export interface FileRouteTypes {
     | '/admin/recipes/scrape'
     | '/api/analytics/page-view'
     | '/api/analytics/program-funnel'
+    | '/api/library-access/status'
     | '/api/paypal/config'
     | '/api/public/paddle-webhook'
     | '/ver1/admin/$'
@@ -747,6 +783,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   AdminRoute: typeof AdminRouteWithChildren
+  FootCheckRoute: typeof FootCheckRoute
   ForgotPasswordRoute: typeof ForgotPasswordRoute
   LibraryRoute: typeof LibraryRouteWithChildren
   LibraryAccessRoute: typeof LibraryAccessRoute
@@ -762,6 +799,7 @@ export interface RootRouteChildren {
   Ver1Route: typeof Ver1RouteWithChildren
   ApiCloudflareStreamWebhookRoute: typeof ApiCloudflareStreamWebhookRoute
   ApiFeedbackRoute: typeof ApiFeedbackRoute
+  ApiFootCheckLeadsRoute: typeof ApiFootCheckLeadsRoute
   ApiRecipeLibraryLeadsRoute: typeof ApiRecipeLibraryLeadsRoute
   CheckoutCompleteRoute: typeof CheckoutCompleteRoute
   ConditionsSlugRoute: typeof ConditionsSlugRoute
@@ -772,6 +810,7 @@ export interface RootRouteChildren {
   RecipesIndexRoute: typeof RecipesIndexRoute
   ApiAnalyticsPageViewRoute: typeof ApiAnalyticsPageViewRoute
   ApiAnalyticsProgramFunnelRoute: typeof ApiAnalyticsProgramFunnelRoute
+  ApiLibraryAccessStatusRoute: typeof ApiLibraryAccessStatusRoute
   ApiPaypalConfigRoute: typeof ApiPaypalConfigRoute
   ApiPublicPaddleWebhookRoute: typeof ApiPublicPaddleWebhookRoute
   ApiPaypalOrdersCaptureRoute: typeof ApiPaypalOrdersCaptureRoute
@@ -801,6 +840,13 @@ declare module '@tanstack/react-router' {
       path: '/admin'
       fullPath: '/admin'
       preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/foot-check': {
+      id: '/foot-check'
+      path: '/foot-check'
+      fullPath: '/foot-check'
+      preLoaderRoute: typeof FootCheckRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/forgot-password': {
@@ -985,6 +1031,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiFeedbackRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/foot-check-leads': {
+      id: '/api/foot-check-leads'
+      path: '/api/foot-check-leads'
+      fullPath: '/api/foot-check-leads'
+      preLoaderRoute: typeof ApiFootCheckLeadsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/recipe-library-leads': {
       id: '/api/recipe-library-leads'
       path: '/api/recipe-library-leads'
@@ -1153,6 +1206,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiAnalyticsProgramFunnelRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/library-access/status': {
+      id: '/api/library-access/status'
+      path: '/api/library-access/status'
+      fullPath: '/api/library-access/status'
+      preLoaderRoute: typeof ApiLibraryAccessStatusRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/paypal/config': {
       id: '/api/paypal/config'
       path: '/api/paypal/config'
@@ -1305,6 +1365,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   AdminRoute: AdminRouteWithChildren,
+  FootCheckRoute: FootCheckRoute,
   ForgotPasswordRoute: ForgotPasswordRoute,
   LibraryRoute: LibraryRouteWithChildren,
   LibraryAccessRoute: LibraryAccessRoute,
@@ -1320,6 +1381,7 @@ const rootRouteChildren: RootRouteChildren = {
   Ver1Route: Ver1RouteWithChildren,
   ApiCloudflareStreamWebhookRoute: ApiCloudflareStreamWebhookRoute,
   ApiFeedbackRoute: ApiFeedbackRoute,
+  ApiFootCheckLeadsRoute: ApiFootCheckLeadsRoute,
   ApiRecipeLibraryLeadsRoute: ApiRecipeLibraryLeadsRoute,
   CheckoutCompleteRoute: CheckoutCompleteRoute,
   ConditionsSlugRoute: ConditionsSlugRoute,
@@ -1330,6 +1392,7 @@ const rootRouteChildren: RootRouteChildren = {
   RecipesIndexRoute: RecipesIndexRoute,
   ApiAnalyticsPageViewRoute: ApiAnalyticsPageViewRoute,
   ApiAnalyticsProgramFunnelRoute: ApiAnalyticsProgramFunnelRoute,
+  ApiLibraryAccessStatusRoute: ApiLibraryAccessStatusRoute,
   ApiPaypalConfigRoute: ApiPaypalConfigRoute,
   ApiPublicPaddleWebhookRoute: ApiPublicPaddleWebhookRoute,
   ApiPaypalOrdersCaptureRoute: ApiPaypalOrdersCaptureRoute,

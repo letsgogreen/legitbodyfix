@@ -1,12 +1,17 @@
 import { type FormEvent, useEffect, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { RecipeCard } from "@/components/recipes/RecipeCard";
 import { supabase } from "@/integrations/supabase/client";
 import { getRecipeLibraryPreview } from "@/lib/recipes.functions";
 
+// Only send people back to library pages on this site.
+function safeNext(value: unknown) {
+  if (typeof value !== "string" || value.length > 300 || value.startsWith("//")) return undefined;
+  return /^\/(?:recipes|muscles|conditions|knowledge\.html)(?:[/?#]|$)/.test(value) ? value : undefined;
+}
+
 export const Route = createFileRoute("/library-access")({
-  validateSearch: (search: Record<string, unknown>): { next?: "/recipes"; verify?: string } => ({
-    next: search["next"] === "/recipes" ? "/recipes" : undefined,
+  validateSearch: (search: Record<string, unknown>): { next?: string | undefined; verify?: string | undefined } => ({
+    next: safeNext(search["next"]),
     verify:
       typeof search["verify"] === "string" && /^[a-f0-9]{64}$/.test(search["verify"])
         ? search["verify"]
@@ -15,10 +20,11 @@ export const Route = createFileRoute("/library-access")({
   loader: () => getRecipeLibraryPreview(),
   head: () => ({
     meta: [
-      { title: "Corrective Exercise Library Access | LegitBodyFix" },
+      { title: "Free Member Library Access | LegitBodyFix" },
       {
         name: "description",
-        content: "Open the complete Corrective Exercise Library with your email.",
+        content:
+          "Open the full muscle dictionary, corrective exercise recipes, and condition guides for free with your email.",
       },
       { name: "robots", content: "noindex" },
     ],
@@ -26,8 +32,23 @@ export const Route = createFileRoute("/library-access")({
   component: LibraryAccess,
 });
 
+const libraryParts = [
+  {
+    title: "Muscle dictionary",
+    body: "Origins, insertions, actions, and how each muscle works with its synergists, antagonists, and stabilizers.",
+  },
+  {
+    title: "Corrective exercise recipes",
+    body: "Step-by-step strategies for mobility, control, and movement preparation, linked to the muscles involved.",
+  },
+  {
+    title: "Condition guides",
+    body: "Plain-language guides to common posture patterns and musculoskeletal conditions, from flat feet to forward head posture.",
+  },
+];
+
 function LibraryAccess() {
-  const { verify } = Route.useSearch();
+  const { verify, next } = Route.useSearch();
   const preview = Route.useLoaderData();
   const [email, setEmail] = useState("");
   const [accepted, setAccepted] = useState(false);
@@ -47,6 +68,7 @@ function LibraryAccess() {
       ).join("");
       const redirect = new URL("/library-access", window.location.origin);
       redirect.searchParams.set("verify", emailHash);
+      if (next) redirect.searchParams.set("next", next);
       const { error } = await supabase.auth.signInWithOtp({
         email: address,
         options: { emailRedirectTo: redirect.href, shouldCreateUser: true },
@@ -71,55 +93,57 @@ function LibraryAccess() {
       </header>
       <section className="mx-auto max-w-[1140px] py-14 lg:py-20">
         <p className="flex items-center justify-center gap-2 text-center font-mono text-[10px] tracking-[0.15em] text-[#60635a]">
-          <span className="h-1.5 w-1.5 rounded-full bg-[#607b1d]" /> FOR TRAINERS &amp; MOVEMENT
-          PROFESSIONALS
+          <span className="h-1.5 w-1.5 rounded-full bg-[#607b1d]" /> FREE MEMBER ACCESS
         </p>
         <h1 className="mt-6 text-center text-4xl font-extrabold leading-[0.98] tracking-[-0.055em] sm:text-6xl">
-          Explore the
+          Unlock the full
           <br />
           <span className="bg-[linear-gradient(transparent_56%,#d5fb60_56%,#d5fb60_93%,transparent_93%)]">
-            Corrective Exercise Library.
+            movement library. Free.
           </span>
         </h1>
         <p className="mx-auto mt-6 max-w-2xl text-center text-base leading-7 text-[#60635a] sm:text-lg">
-          Explore movement notes, muscle references and corrective movement strategies in one
-          connected library.
+          One free sign-up opens all three: the muscle dictionary, corrective exercise recipes,
+          and condition guides. Verify your email once. No password, no payment.
         </p>
 
         <div className="mt-14 grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
-          <figure className="min-w-0">
-            <figcaption className="mb-3 flex flex-wrap justify-between gap-2 font-mono text-[10px] tracking-[0.14em] text-[#60635a]">
-              <span>INSIDE THE LIBRARY</span>
-              <span>PUBLISHED GUIDE PREVIEW</span>
-            </figcaption>
-            <div className="border border-border bg-card text-foreground shadow-[8px_8px_0_#e0e5d3]">
-              <p className="border-b border-border px-5 py-3 text-xs font-bold uppercase tracking-wide">
-                Corrective Movement Strategies
+          <div className="min-w-0">
+            <p className="mb-3 font-mono text-[10px] tracking-[0.14em] text-[#60635a]">
+              WHAT YOU UNLOCK
+            </p>
+            <ul className="grid gap-3">
+              {libraryParts.map((part, index) => (
+                <li
+                  key={part.title}
+                  className="border border-border bg-card p-5 text-foreground shadow-[6px_6px_0_#e0e5d3]"
+                >
+                  <span className="font-mono text-[10px] font-bold text-[#60635a]">0{index + 1}</span>
+                  <h3 className="mt-2 text-lg font-extrabold">{part.title}</h3>
+                  <p className="mt-1 text-sm leading-6 text-[#60635a]">{part.body}</p>
+                </li>
+              ))}
+            </ul>
+            {preview ? (
+              <p className="mt-4 text-xs text-[#60635a]">
+                Featured recipe: <strong className="text-[#161812]">{preview.title}</strong>
               </p>
-              {preview ? (
-                <ul>
-                  <RecipeCard recipe={preview} index={0} preview />
-                </ul>
-              ) : (
-                <p className="p-5 text-sm text-muted-foreground">
-                  The guide preview is temporarily unavailable.
-                </p>
-              )}
-            </div>
-          </figure>
+            ) : null}
+          </div>
 
           <section className="border border-[#b8bbaa] bg-[#fffef9] p-7 sm:p-10">
             <p className="font-mono text-[10px] tracking-[0.14em] text-[#60635a]">
-              A LOOK INSIDE THE LIBRARY
+              FREE · TAKES ONE MINUTE
             </p>
             <h2 className="mt-5 text-3xl font-extrabold tracking-[-0.04em]">
-              Open the full library.
+              Get free access.
             </h2>
             <p className="mt-4 text-sm leading-6 text-[#60635a]">
-              Verify your email to open the complete corrective exercise library.
+              Enter your email and open the link we send you. Access lasts 30 days on this device;
+              sign in again any time.
             </p>
             {verify ? (
-              <VerifyLibraryEmail key={verify} emailHash={verify} />
+              <VerifyLibraryEmail key={verify} emailHash={verify} next={next} />
             ) : (
               <form className="mt-7" onSubmit={submit}>
                 <label htmlFor="library-access-email" className="block text-xs font-bold">
@@ -152,7 +176,7 @@ function LibraryAccess() {
                   />
                   <span>
                     I agree that LegitBodyFix may use my email to create an account and provide
-                    library access, as described in the{" "}
+                    library access and send related tips, as described in the{" "}
                     <Link to="/privacy" className="font-bold underline">
                       Privacy Policy
                     </Link>
@@ -196,13 +220,13 @@ function LibraryAccess() {
       </section>
       <footer className="mx-auto flex max-w-[1400px] justify-between border-t border-[#d5d6ca] py-6 text-xs text-[#60635a]">
         <span className="font-black text-[#161812]">LEGITBODYFIX</span>
-        <span>Corrective Exercise Library</span>
+        <span>Free member library</span>
       </footer>
     </main>
   );
 }
 
-function VerifyLibraryEmail({ emailHash }: { emailHash: string }) {
+function VerifyLibraryEmail({ emailHash, next }: { emailHash: string; next?: string | undefined }) {
   const [failed, setFailed] = useState(false);
 
   useEffect(() => {
@@ -225,18 +249,18 @@ function VerifyLibraryEmail({ emailHash }: { emailHash: string }) {
             "content-type": "application/json",
             authorization: `Bearer ${data.session.access_token}`,
           },
-          body: JSON.stringify({ emailHash }),
+          body: JSON.stringify({ emailHash, sourcePath: next }),
           signal: controller.signal,
         });
         if (!response.ok) throw new Error("Verification failed");
-        if (!controller.signal.aborted) window.location.replace("/recipes");
+        if (!controller.signal.aborted) window.location.replace(next ?? "/recipes");
       } catch {
         if (!controller.signal.aborted) setFailed(true);
       }
     }
     void completeVerification();
     return () => controller.abort();
-  }, [emailHash]);
+  }, [emailHash, next]);
 
   return (
     <div className="mt-7 space-y-4 text-sm">

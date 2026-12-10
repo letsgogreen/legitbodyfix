@@ -1,4 +1,10 @@
 import { useEffect, useState, type ReactNode } from "react";
+import { FootCheckCta, footCheckConditionSlugs } from "@/components/site/FootCheckCta";
+import { LibraryGate } from "@/components/site/LibraryGate";
+import { useLibraryAccess } from "@/lib/useLibraryAccess";
+
+// Only the title and summary are public; everything else opens after free sign-up.
+const CONDITION_PREVIEW_SECTIONS = 0;
 import { Link } from "@tanstack/react-router";
 import { AlertTriangle, ArrowRight, ArrowUpRight, Info } from "lucide-react";
 import { RecipeBlockContent } from "@/components/recipes/RecipeBlockContent";
@@ -316,6 +322,12 @@ export function ConditionGuide({
   const allBlocks = normalizeRecipeBlocks(condition.content_blocks);
   const { intro, sections } = toSections(allBlocks);
   const minutes = readingMinutes(condition, allBlocks);
+  const access = useLibraryAccess();
+  const unlocked = access === "granted";
+  const visibleSections =
+    access === "granted" ? sections : sections.slice(0, CONDITION_PREVIEW_SECTIONS);
+  const lockedSections = access === "locked" ? sections.slice(CONDITION_PREVIEW_SECTIONS) : [];
+  const lockedIds = new Set(lockedSections.map((section) => section.id));
   const [active, setActive] = useState<string>("");
   const [progress, setProgress] = useState(0);
   const sectionKey = sections.map((section) => section.id).join("|");
@@ -438,7 +450,11 @@ export function ConditionGuide({
               <p className="mb-4 font-mono text-[11px] font-bold uppercase tracking-[0.14em]">
                 At a glance
               </p>
-              {facts}
+              {unlocked ? (
+                facts
+              ) : (
+                <p className="text-sm text-muted-foreground">Unlocks with free access.</p>
+              )}
             </div>
             {sections.length > 1 && (
               <nav aria-label="On this page" className="hidden lg:block">
@@ -449,7 +465,7 @@ export function ConditionGuide({
                   {sections.map((section, index) => (
                     <li key={section.id}>
                       <a
-                        href={`#${section.id}`}
+                        href={`#${lockedIds.has(section.id) ? "library-gate" : section.id}`}
                         aria-current={active === section.id ? "location" : undefined}
                         className={`-ml-px flex gap-3 border-l-2 py-1.5 pl-4 text-sm leading-5 transition-colors hover:border-foreground hover:text-foreground ${active === section.id ? "border-foreground font-semibold text-foreground" : "border-transparent text-muted-foreground"}`}
                       >
@@ -482,7 +498,7 @@ export function ConditionGuide({
                 {sections.map((section, index) => (
                   <li key={section.id}>
                     <a
-                      href={`#${section.id}`}
+                      href={`#${lockedIds.has(section.id) ? "library-gate" : section.id}`}
                       className="flex min-h-11 items-center gap-3 py-1 text-[15px] leading-6"
                     >
                       <span className="font-mono text-[11px] text-muted-foreground">
@@ -495,13 +511,13 @@ export function ConditionGuide({
               </ol>
             </details>
           )}
-          {intro.length > 0 && (
+          {unlocked && intro.length > 0 && (
             <div className="mb-16">
               <Blocks blocks={intro} />
             </div>
           )}
           <div className="space-y-16 sm:space-y-20">
-            {sections.map((section, index) => (
+            {visibleSections.map((section, index) => (
               <section key={section.id} id={section.id} className="scroll-mt-24">
                 <div className="border-t border-foreground/80 pt-5">
                   <span className="font-mono text-xs font-bold tracking-[0.14em] text-muted-foreground">
@@ -517,6 +533,14 @@ export function ConditionGuide({
               </section>
             ))}
           </div>
+          {lockedSections.length > 0 ? (
+            <LibraryGate
+              id="library-gate"
+              next={`/conditions/${condition.id}`}
+              locked={lockedSections.map((section) => section.title)}
+              className="mt-16"
+            />
+          ) : null}
           {condition.relatedVideoIds
             ?.split(",")
             .map((id) => id.trim())
@@ -530,6 +554,9 @@ export function ConditionGuide({
                 View related program <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </a>
             ))}
+          {footCheckConditionSlugs.has(condition.id) ? (
+            <FootCheckCta from={`/conditions/${condition.id}`} className="mt-16" />
+          ) : null}
         </article>
       </div>
     </>

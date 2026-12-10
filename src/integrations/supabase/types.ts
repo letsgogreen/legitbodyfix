@@ -80,6 +80,42 @@ export type Database = {
         };
         Relationships: [];
       };
+      foot_check_leads: {
+        Row: {
+          answers: Json;
+          bunion: boolean;
+          created_at: string;
+          email: string;
+          id: string;
+          pattern: string;
+          report_sent_at: string | null;
+          source_path: string;
+          updated_at: string;
+        };
+        Insert: {
+          answers?: Json;
+          bunion?: boolean;
+          created_at?: string;
+          email: string;
+          id?: string;
+          pattern: string;
+          report_sent_at?: string | null;
+          source_path?: string;
+          updated_at?: string;
+        };
+        Update: {
+          answers?: Json;
+          bunion?: boolean;
+          created_at?: string;
+          email?: string;
+          id?: string;
+          pattern?: string;
+          report_sent_at?: string | null;
+          source_path?: string;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
       recipe_library_leads: {
         Row: {
           created_at: string;

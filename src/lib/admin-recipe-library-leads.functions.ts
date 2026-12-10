@@ -19,3 +19,17 @@ export const getRecipeLibraryLeads = createServerFn({ method: "GET" })
     if (result.error) throw new Error(`Lead query failed: ${result.error.message}`);
     return { leads: result.data ?? [] };
   });
+
+export const getFootCheckLeads = createServerFn({ method: "GET" })
+  .middleware([requireSupabaseAuth])
+  .handler(async ({ context }) => {
+    if (!isAdmin(context.claims)) throw new Error("Administrator access required.");
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const result = await supabaseAdmin
+      .from("foot_check_leads")
+      .select("id,email,created_at,updated_at,source_path,pattern,bunion,report_sent_at")
+      .order("updated_at", { ascending: false })
+      .limit(500);
+    if (result.error) throw new Error(`Foot check lead query failed: ${result.error.message}`);
+    return { leads: result.data ?? [] };
+  });

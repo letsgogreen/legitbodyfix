@@ -2,6 +2,8 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, ExternalLink } from "lucide-react";
 import type { ReactNode } from "react";
 import { getPublishedMuscle } from "@/lib/muscles.functions";
+import { LibraryGate } from "@/components/site/LibraryGate";
+import { useLibraryAccess } from "@/lib/useLibraryAccess";
 
 export const Route = createFileRoute("/muscles/$muscleId")({
   loader: async ({ params }) => {
@@ -39,6 +41,7 @@ export const Route = createFileRoute("/muscles/$muscleId")({
 
 function MuscleDetail() {
   const muscle = Route.useLoaderData();
+  const access = useLibraryAccess();
   const imagePosition = muscle.cardImagePosition ?? "50% 50%";
   const imageScale = muscle.cardImageScale ?? 1;
 
@@ -86,11 +89,20 @@ function MuscleDetail() {
             </h1>
             <p className="mt-6 text-lg leading-relaxed text-muted-foreground">{muscle.actions}</p>
 
-            <dl className="mt-10 divide-y divide-border border-y border-border">
-              <DetailTerm term="Origin" description={muscle.origin} />
-              <DetailTerm term="Insertion" description={muscle.insertion} />
-              <DetailTerm term="Primary actions" description={muscle.actions} />
-            </dl>
+            {access === "granted" ? (
+              <dl className="mt-10 divide-y divide-border border-y border-border">
+                <DetailTerm term="Origin" description={muscle.origin} />
+                <DetailTerm term="Insertion" description={muscle.insertion} />
+                <DetailTerm term="Primary actions" description={muscle.actions} />
+              </dl>
+            ) : null}
+            {access === "locked" ? (
+              <LibraryGate
+                next={`/muscles/${muscle.id}`}
+                locked={["Origin and insertion", "Primary actions", "Movement relationships"]}
+                className="mt-8"
+              />
+            ) : null}
 
             <div className="mt-8 rounded-sm border border-border bg-secondary p-5">
               <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
