@@ -33,3 +33,17 @@ export const getFootCheckLeads = createServerFn({ method: "GET" })
     if (result.error) throw new Error(`Foot check lead query failed: ${result.error.message}`);
     return { leads: result.data ?? [] };
   });
+
+export const getBodyCheckLeads = createServerFn({ method: "GET" })
+  .middleware([requireSupabaseAuth])
+  .handler(async ({ context }) => {
+    if (!isAdmin(context.claims)) throw new Error("Administrator access required.");
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const result = await supabaseAdmin
+      .from("body_check_leads")
+      .select("id,email,updated_at,source_path,region,pattern,bunion,goal,intent,offer,offer_program,report_sent_at")
+      .order("updated_at", { ascending: false })
+      .limit(500);
+    if (result.error) throw new Error(`Body check lead query failed: ${result.error.message}`);
+    return { leads: result.data ?? [] };
+  });

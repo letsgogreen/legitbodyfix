@@ -80,6 +80,60 @@ export type Database = {
         };
         Relationships: [];
       };
+      body_check_leads: {
+        Row: {
+          answers: Json;
+          bunion: boolean;
+          created_at: string;
+          email: string;
+          goal: string;
+          id: string;
+          intent: string;
+          offer: string;
+          offer_program: string | null;
+          pattern: string;
+          region: string;
+          report_sent_at: string | null;
+          source_path: string;
+          tried: string;
+          updated_at: string;
+        };
+        Insert: {
+          answers?: Json;
+          bunion?: boolean;
+          created_at?: string;
+          email: string;
+          goal?: string;
+          id?: string;
+          intent: string;
+          offer: string;
+          offer_program?: string | null;
+          pattern: string;
+          region: string;
+          report_sent_at?: string | null;
+          source_path?: string;
+          tried?: string;
+          updated_at?: string;
+        };
+        Update: {
+          answers?: Json;
+          bunion?: boolean;
+          created_at?: string;
+          email?: string;
+          goal?: string;
+          id?: string;
+          intent?: string;
+          offer?: string;
+          offer_program?: string | null;
+          pattern?: string;
+          region?: string;
+          report_sent_at?: string | null;
+          source_path?: string;
+          tried?: string;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
       foot_check_leads: {
         Row: {
           answers: Json;
