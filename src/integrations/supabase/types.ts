@@ -170,6 +170,42 @@ export type Database = {
         };
         Relationships: [];
       };
+      purchase_onboarding: {
+        Row: {
+          created_at: string;
+          d0_email_id: string | null;
+          d2_email_id: string | null;
+          d7_email_id: string | null;
+          email: string;
+          emails_queued_at: string | null;
+          id: string;
+          order_id: string;
+          program_slug: string;
+        };
+        Insert: {
+          created_at?: string;
+          d0_email_id?: string | null;
+          d2_email_id?: string | null;
+          d7_email_id?: string | null;
+          email: string;
+          emails_queued_at?: string | null;
+          id?: string;
+          order_id: string;
+          program_slug: string;
+        };
+        Update: {
+          created_at?: string;
+          d0_email_id?: string | null;
+          d2_email_id?: string | null;
+          d7_email_id?: string | null;
+          email?: string;
+          emails_queued_at?: string | null;
+          id?: string;
+          order_id?: string;
+          program_slug?: string;
+        };
+        Relationships: [];
+      };
       recipe_library_leads: {
         Row: {
           created_at: string;

@@ -119,7 +119,10 @@ async function beginCheckout() {
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ orderId: data.orderID })
         });
-        if (payload.completed) window.location.assign(payload.libraryUrl + "?purchase=complete");
+        if (!payload.completed) return;
+        // The welcome page pre-fills the sign-in email from this tab only; it never goes in the URL.
+        try { if (payload.email) sessionStorage.setItem("lbf_checkout_email", payload.email); } catch (error) { /* storage blocked */ }
+        window.location.assign(payload.welcomeUrl || payload.libraryUrl + "?purchase=complete");
       },
       onCancel: function () {
         setStatus("Checkout was cancelled. No payment was taken.", false);

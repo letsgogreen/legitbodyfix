@@ -23,6 +23,8 @@ import {
 } from "@/data/body-check";
 
 type BodyCheckSearch = {
+  /** Starts the check with this area already chosen, as in the day-7 re-check email. */
+  region?: BodyCheckRegion | undefined;
   verify?: string | undefined;
   a?: string | undefined;
   r?: BodyCheckRegion | undefined;
@@ -39,6 +41,7 @@ export const Route = createFileRoute("/body-check")({
     const r = isBodyCheckRegion(search["r"]) ? search["r"] : undefined;
     const p = typeof search["p"] === "string" ? search["p"] : undefined;
     return {
+      region: isBodyCheckRegion(search["region"]) ? search["region"] : undefined,
       verify:
         typeof search["verify"] === "string" && /^[a-f0-9]{64}$/.test(search["verify"])
           ? search["verify"]
@@ -109,7 +112,7 @@ function BodyCheck() {
             }}
           />
         ) : (
-          <Quiz from={search.from} />
+          <Quiz from={search.from} region={search.region} />
         )}
         <p className="mt-14 border-t border-border pt-6 text-sm leading-6 text-muted-foreground">
           {bodyCheckSafetyNote}
@@ -120,9 +123,17 @@ function BodyCheck() {
   );
 }
 
-function Quiz({ from }: { from?: string | undefined }) {
+function Quiz({
+  from,
+  region: presetRegion,
+}: {
+  from?: string | undefined;
+  region?: BodyCheckRegion | undefined;
+}) {
   const [step, setStep] = useState(-1);
-  const [answers, setAnswers] = useState<BodyCheckAnswers>({});
+  const [answers, setAnswers] = useState<BodyCheckAnswers>(
+    presetRegion ? { region: presetRegion } : {},
+  );
   const headingRef = useRef<HTMLHeadingElement>(null);
   const previousStep = useRef(step);
   useEffect(() => {
@@ -164,7 +175,7 @@ function Quiz({ from }: { from?: string | undefined }) {
         </ul>
         <button
           type="button"
-          onClick={() => setStep(0)}
+          onClick={() => setStep(presetRegion ? 1 : 0)}
           className="mt-10 inline-flex min-h-13 items-center gap-3 rounded-sm bg-accent px-7 py-3 text-sm font-bold text-accent-foreground focus-visible:outline-2 focus-visible:outline-offset-4"
         >
           Start the body check <ArrowRight className="h-4 w-4" aria-hidden="true" />

@@ -27,6 +27,7 @@ import { Route as SignupRouteImport } from './routes/signup'
 import { Route as StartRouteImport } from './routes/start'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as Ver1RouteImport } from './routes/ver1'
+import { Route as WelcomeRouteImport } from './routes/welcome'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
 import { Route as AdminAnalyticsRouteImport } from './routes/admin.analytics'
 import { Route as AdminConditionsRouteImport } from './routes/admin.conditions'
@@ -163,6 +164,11 @@ const TermsRoute = TermsRouteImport.update({
 const Ver1Route = Ver1RouteImport.update({
   id: '/ver1',
   path: '/ver1',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WelcomeRoute = WelcomeRouteImport.update({
+  id: '/welcome',
+  path: '/welcome',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminIndexRoute = AdminIndexRouteImport.update({
@@ -424,6 +430,7 @@ export interface FileRoutesByFullPath {
   '/start': typeof StartRoute
   '/terms': typeof TermsRoute
   '/ver1': typeof Ver1RouteWithChildren
+  '/welcome': typeof WelcomeRoute
   '/admin/analytics': typeof AdminAnalyticsRoute
   '/admin/conditions': typeof AdminConditionsRoute
   '/admin/content': typeof AdminContentRoute
@@ -487,6 +494,7 @@ export interface FileRoutesByTo {
   '/signup': typeof SignupRoute
   '/start': typeof StartRoute
   '/terms': typeof TermsRoute
+  '/welcome': typeof WelcomeRoute
   '/admin/analytics': typeof AdminAnalyticsRoute
   '/admin/conditions': typeof AdminConditionsRoute
   '/admin/content': typeof AdminContentRoute
@@ -555,6 +563,7 @@ export interface FileRoutesById {
   '/start': typeof StartRoute
   '/terms': typeof TermsRoute
   '/ver1': typeof Ver1RouteWithChildren
+  '/welcome': typeof WelcomeRoute
   '/admin/analytics': typeof AdminAnalyticsRoute
   '/admin/conditions': typeof AdminConditionsRoute
   '/admin/content': typeof AdminContentRoute
@@ -624,6 +633,7 @@ export interface FileRouteTypes {
     | '/start'
     | '/terms'
     | '/ver1'
+    | '/welcome'
     | '/admin/analytics'
     | '/admin/conditions'
     | '/admin/content'
@@ -687,6 +697,7 @@ export interface FileRouteTypes {
     | '/signup'
     | '/start'
     | '/terms'
+    | '/welcome'
     | '/admin/analytics'
     | '/admin/conditions'
     | '/admin/content'
@@ -754,6 +765,7 @@ export interface FileRouteTypes {
     | '/start'
     | '/terms'
     | '/ver1'
+    | '/welcome'
     | '/admin/analytics'
     | '/admin/conditions'
     | '/admin/content'
@@ -822,6 +834,7 @@ export interface RootRouteChildren {
   StartRoute: typeof StartRoute
   TermsRoute: typeof TermsRoute
   Ver1Route: typeof Ver1RouteWithChildren
+  WelcomeRoute: typeof WelcomeRoute
   ApiBodyCheckLeadsRoute: typeof ApiBodyCheckLeadsRoute
   ApiCloudflareStreamWebhookRoute: typeof ApiCloudflareStreamWebhookRoute
   ApiFeedbackRoute: typeof ApiFeedbackRoute
@@ -971,6 +984,13 @@ declare module '@tanstack/react-router' {
       path: '/ver1'
       fullPath: '/ver1'
       preLoaderRoute: typeof Ver1RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/welcome': {
+      id: '/welcome'
+      path: '/welcome'
+      fullPath: '/welcome'
+      preLoaderRoute: typeof WelcomeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin/': {
@@ -1420,6 +1440,7 @@ const rootRouteChildren: RootRouteChildren = {
   StartRoute: StartRoute,
   TermsRoute: TermsRoute,
   Ver1Route: Ver1RouteWithChildren,
+  WelcomeRoute: WelcomeRoute,
   ApiBodyCheckLeadsRoute: ApiBodyCheckLeadsRoute,
   ApiCloudflareStreamWebhookRoute: ApiCloudflareStreamWebhookRoute,
   ApiFeedbackRoute: ApiFeedbackRoute,
