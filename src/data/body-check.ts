@@ -9,11 +9,18 @@ import {
   type FootPattern,
 } from "@/data/foot-check";
 import { programSalesHref } from "@/lib/program-sales-links";
+import type { BodyCheckVisual } from "@/components/site/BodyCheckFigure";
 
 export type BodyCheckRegion = "neck-shoulder" | "back-hip" | "knee" | "ankle-foot";
 export type BodyCheckIntent = "free" | "quick" | "program" | "expert";
 
-type Option = { id: string; label: string; weights?: Record<string, number>; flag?: string };
+type Option = {
+  id: string;
+  label: string;
+  weights?: Record<string, number>;
+  /** Picture shown on the option card for picture-choice questions. */
+  visual?: BodyCheckVisual | undefined;
+};
 export type BodyCheckQuestion = { id: string; prompt: string; hint: string; options: Option[] };
 
 export const regionQuestion: BodyCheckQuestion = {
@@ -26,6 +33,15 @@ export const regionQuestion: BodyCheckQuestion = {
     { id: "knee", label: "Knees" },
     { id: "ankle-foot", label: "Feet and ankles" },
   ],
+};
+
+const footVisuals: Record<string, BodyCheckVisual> = {
+  "arch-high": "arch-high",
+  "arch-medium": "arch-medium",
+  "arch-low": "arch-low",
+  "heel-outer": "heel-outer",
+  "heel-inner": "heel-inner",
+  "heel-straight": "heel-straight",
 };
 
 const regionQuestions: Record<BodyCheckRegion, BodyCheckQuestion[]> = {
@@ -61,12 +77,23 @@ const regionQuestions: Record<BodyCheckRegion, BodyCheckQuestion[]> = {
       ],
     },
     {
-      id: "wall",
-      prompt: "Stand with your heels and back against a wall. Can the back of your head touch it?",
-      hint: "Keep your eyes level. Do not tilt your chin up to reach the wall.",
+      id: "posture",
+      prompt: "Which side view looks most like you when you stand relaxed?",
+      hint: "Check in a mirror or ask someone for a side photo. The dots mark the ear and the shoulder.",
       options: [
-        { id: "easy", label: "Yes, easily with my eyes level" },
-        { id: "chin", label: "Only if I tilt my chin up", weights: { "forward-head": 3 } },
+        { id: "aligned", label: "Ear above the shoulder", visual: "neck-aligned" },
+        {
+          id: "forward",
+          label: "Head a little ahead of the shoulder",
+          weights: { "forward-head": 2 },
+          visual: "neck-forward",
+        },
+        {
+          id: "far",
+          label: "Head well ahead, upper back rounded",
+          weights: { "forward-head": 3, "shoulder-glide": 1 },
+          visual: "neck-far-forward",
+        },
         { id: "unsure", label: "Not sure" },
       ],
     },
@@ -119,9 +146,14 @@ const regionQuestions: Record<BodyCheckRegion, BodyCheckQuestion[]> = {
       prompt: "Stand on one leg. Does your pelvis drop or your body lean to the side?",
       hint: "Use a mirror or a phone video. Try each side.",
       options: [
-        { id: "yes", label: "Yes, clearly on one or both sides", weights: { "hip-control": 3 } },
-        { id: "little", label: "A little", weights: { "hip-control": 1 } },
-        { id: "no", label: "No, I stay level" },
+        {
+          id: "yes",
+          label: "Yes, clearly on one or both sides",
+          weights: { "hip-control": 3 },
+          visual: "pelvis-drop",
+        },
+        { id: "little", label: "A little", weights: { "hip-control": 1 }, visual: "pelvis-slight" },
+        { id: "no", label: "No, I stay level", visual: "pelvis-level" },
       ],
     },
     {
@@ -142,9 +174,19 @@ const regionQuestions: Record<BodyCheckRegion, BodyCheckQuestion[]> = {
       prompt: "Watch your knees in a mirror as you squat. What happens?",
       hint: "Go only as deep as is comfortable.",
       options: [
-        { id: "inward", label: "My knees drift inward", weights: { "knee-control": 3 } },
-        { id: "front", label: "I feel it at the front of the knee", weights: { "knee-load": 3 } },
-        { id: "fine", label: "They track over my toes comfortably" },
+        {
+          id: "inward",
+          label: "My knees drift inward",
+          weights: { "knee-control": 3 },
+          visual: "knee-inward",
+        },
+        {
+          id: "front",
+          label: "My knees travel far forward and I feel it at the front",
+          weights: { "knee-load": 3 },
+          visual: "knee-front",
+        },
+        { id: "fine", label: "They track over my toes comfortably", visual: "knee-tracking" },
       ],
     },
     {
@@ -186,7 +228,11 @@ const regionQuestions: Record<BodyCheckRegion, BodyCheckQuestion[]> = {
     id: question.id,
     prompt: question.prompt,
     hint: question.hint,
-    options: question.options.map((option) => ({ id: option.id, label: option.label })),
+    options: question.options.map((option) => ({
+      id: option.id,
+      label: option.label,
+      visual: footVisuals[`${question.id}-${option.id}`],
+    })),
   })),
 };
 

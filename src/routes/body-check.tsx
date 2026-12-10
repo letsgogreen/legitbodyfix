@@ -3,6 +3,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, Check, Dumbbell, Mail, UserRound } from "lucide-react";
 import { SiteNav } from "@/components/site/SiteNav";
 import { SiteFooter } from "@/components/site/SiteFooter";
+import { BodyCheckFigure } from "@/components/site/BodyCheckFigure";
 import { supabase } from "@/integrations/supabase/client";
 import {
   bodyCheckPattern,
@@ -189,6 +190,17 @@ function Quiz({ from }: { from?: string | undefined }) {
   }
 
   const question = questions[step]!;
+  const pictureOptions = question.options.filter((option) => option.visual);
+  const textOptions = question.options.filter((option) => !option.visual);
+  const choose = (optionId: string) => {
+    // Changing the area clears the answers that belonged to the old area.
+    const next =
+      question.id === "region" && answers["region"] !== optionId
+        ? { region: optionId }
+        : { ...answers, [question.id]: optionId };
+    setAnswers(next);
+    setStep(step + 1);
+  };
   return (
     <section>
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border pb-5">
@@ -217,32 +229,56 @@ function Quiz({ from }: { from?: string | undefined }) {
         {question.prompt}
       </h1>
       <p className="mt-4 text-base leading-7 text-muted-foreground">{question.hint}</p>
-      <div className="mt-8 grid gap-3" role="group" aria-label={question.prompt}>
-        {question.options.map((option) => {
-          const selected = answers[question.id] === option.id;
-          return (
-            <button
-              key={option.id}
-              type="button"
-              aria-pressed={selected}
-              onClick={() => {
-                // Changing the area clears the answers that belonged to the old area.
-                const next =
-                  question.id === "region" && answers["region"] !== option.id
-                    ? { region: option.id }
-                    : { ...answers, [question.id]: option.id };
-                setAnswers(next);
-                setStep(step + 1);
-              }}
-              className={`flex min-h-14 items-center justify-between gap-4 border p-5 text-left text-base font-semibold transition-colors hover:border-foreground focus-visible:outline-2 focus-visible:outline-offset-4 ${
-                selected ? "border-foreground bg-secondary" : "border-border bg-card"
-              }`}
-            >
-              {option.label}
-              <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
-            </button>
-          );
-        })}
+      <div role="group" aria-label={question.prompt}>
+        {pictureOptions.length > 0 && (
+          <div
+            className={`mt-8 grid gap-2 sm:gap-3 ${pictureOptions.length === 4 ? "grid-cols-2 sm:grid-cols-4" : "grid-cols-3"}`}
+          >
+            {pictureOptions.map((option) => (
+              <button
+                key={option.id}
+                type="button"
+                aria-pressed={answers[question.id] === option.id}
+                onClick={() => choose(option.id)}
+                className={`group flex flex-col border p-2 text-left transition-colors hover:border-foreground focus-visible:outline-2 focus-visible:outline-offset-4 sm:p-4 ${
+                  answers[question.id] === option.id
+                    ? "border-foreground bg-secondary"
+                    : "border-border bg-card"
+                }`}
+              >
+                <span className="flex aspect-[4/3] items-center justify-center bg-background p-1 sm:p-3 [&>svg]:h-full [&>svg]:w-full">
+                  <BodyCheckFigure visual={option.visual!} />
+                </span>
+                <span className="mt-3 flex flex-1 items-start justify-between gap-2 text-xs font-semibold leading-4 sm:gap-3 sm:text-base sm:leading-5">
+                  {option.label}
+                  <ArrowRight
+                    className="mt-0.5 hidden h-4 w-4 shrink-0 sm:block"
+                    aria-hidden="true"
+                  />
+                </span>
+              </button>
+            ))}
+          </div>
+        )}
+        <div className="mt-3 grid gap-3">
+          {textOptions.map((option) => {
+            const selected = answers[question.id] === option.id;
+            return (
+              <button
+                key={option.id}
+                type="button"
+                aria-pressed={selected}
+                onClick={() => choose(option.id)}
+                className={`flex min-h-14 items-center justify-between gap-4 border p-5 text-left text-base font-semibold transition-colors hover:border-foreground focus-visible:outline-2 focus-visible:outline-offset-4 ${
+                  selected ? "border-foreground bg-secondary" : "border-border bg-card"
+                }`}
+              >
+                {option.label}
+                <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+              </button>
+            );
+          })}
+        </div>
       </div>
     </section>
   );
