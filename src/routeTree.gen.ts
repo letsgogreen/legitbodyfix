@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AdminRouteImport } from './routes/admin'
+import { Route as BodyCheckRouteImport } from './routes/body-check'
 import { Route as FootCheckRouteImport } from './routes/foot-check'
 import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
 import { Route as LibraryRouteImport } from './routes/library'
@@ -26,6 +27,7 @@ import { Route as SignupRouteImport } from './routes/signup'
 import { Route as StartRouteImport } from './routes/start'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as Ver1RouteImport } from './routes/ver1'
+import { Route as WelcomeRouteImport } from './routes/welcome'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
 import { Route as AdminAnalyticsRouteImport } from './routes/admin.analytics'
 import { Route as AdminConditionsRouteImport } from './routes/admin.conditions'
@@ -37,6 +39,7 @@ import { Route as AdminLessonsRouteImport } from './routes/admin.lessons'
 import { Route as AdminOrdersRouteImport } from './routes/admin.orders'
 import { Route as AdminProgramsRouteImport } from './routes/admin.programs'
 import { Route as AdminRecipeLibraryLeadsRouteImport } from './routes/admin.recipe-library-leads'
+import { Route as ApiBodyCheckLeadsRouteImport } from './routes/api.body-check-leads'
 import { Route as ApiCloudflareStreamWebhookRouteImport } from './routes/api/cloudflare-stream-webhook'
 import { Route as ApiFeedbackRouteImport } from './routes/api.feedback'
 import { Route as ApiFootCheckLeadsRouteImport } from './routes/api.foot-check-leads'
@@ -86,6 +89,11 @@ const AboutRoute = AboutRouteImport.update({
 const AdminRoute = AdminRouteImport.update({
   id: '/admin',
   path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BodyCheckRoute = BodyCheckRouteImport.update({
+  id: '/body-check',
+  path: '/body-check',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FootCheckRoute = FootCheckRouteImport.update({
@@ -158,6 +166,11 @@ const Ver1Route = Ver1RouteImport.update({
   path: '/ver1',
   getParentRoute: () => rootRouteImport,
 } as any)
+const WelcomeRoute = WelcomeRouteImport.update({
+  id: '/welcome',
+  path: '/welcome',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AdminIndexRoute = AdminIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -212,6 +225,11 @@ const AdminRecipeLibraryLeadsRoute = AdminRecipeLibraryLeadsRouteImport.update({
   id: '/recipe-library-leads',
   path: '/recipe-library-leads',
   getParentRoute: () => AdminRoute,
+} as any)
+const ApiBodyCheckLeadsRoute = ApiBodyCheckLeadsRouteImport.update({
+  id: '/api/body-check-leads',
+  path: '/api/body-check-leads',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const ApiCloudflareStreamWebhookRoute =
   ApiCloudflareStreamWebhookRouteImport.update({
@@ -397,6 +415,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/admin': typeof AdminRouteWithChildren
+  '/body-check': typeof BodyCheckRoute
   '/foot-check': typeof FootCheckRoute
   '/forgot-password': typeof ForgotPasswordRoute
   '/library': typeof LibraryRouteWithChildren
@@ -411,6 +430,7 @@ export interface FileRoutesByFullPath {
   '/start': typeof StartRoute
   '/terms': typeof TermsRoute
   '/ver1': typeof Ver1RouteWithChildren
+  '/welcome': typeof WelcomeRoute
   '/admin/analytics': typeof AdminAnalyticsRoute
   '/admin/conditions': typeof AdminConditionsRoute
   '/admin/content': typeof AdminContentRoute
@@ -421,6 +441,7 @@ export interface FileRoutesByFullPath {
   '/admin/orders': typeof AdminOrdersRoute
   '/admin/programs': typeof AdminProgramsRoute
   '/admin/recipe-library-leads': typeof AdminRecipeLibraryLeadsRoute
+  '/api/body-check-leads': typeof ApiBodyCheckLeadsRoute
   '/api/cloudflare-stream-webhook': typeof ApiCloudflareStreamWebhookRoute
   '/api/feedback': typeof ApiFeedbackRoute
   '/api/foot-check-leads': typeof ApiFootCheckLeadsRoute
@@ -461,6 +482,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/body-check': typeof BodyCheckRoute
   '/foot-check': typeof FootCheckRoute
   '/forgot-password': typeof ForgotPasswordRoute
   '/library-access': typeof LibraryAccessRoute
@@ -472,6 +494,7 @@ export interface FileRoutesByTo {
   '/signup': typeof SignupRoute
   '/start': typeof StartRoute
   '/terms': typeof TermsRoute
+  '/welcome': typeof WelcomeRoute
   '/admin/analytics': typeof AdminAnalyticsRoute
   '/admin/conditions': typeof AdminConditionsRoute
   '/admin/content': typeof AdminContentRoute
@@ -482,6 +505,7 @@ export interface FileRoutesByTo {
   '/admin/orders': typeof AdminOrdersRoute
   '/admin/programs': typeof AdminProgramsRoute
   '/admin/recipe-library-leads': typeof AdminRecipeLibraryLeadsRoute
+  '/api/body-check-leads': typeof ApiBodyCheckLeadsRoute
   '/api/cloudflare-stream-webhook': typeof ApiCloudflareStreamWebhookRoute
   '/api/feedback': typeof ApiFeedbackRoute
   '/api/foot-check-leads': typeof ApiFootCheckLeadsRoute
@@ -524,6 +548,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/admin': typeof AdminRouteWithChildren
+  '/body-check': typeof BodyCheckRoute
   '/foot-check': typeof FootCheckRoute
   '/forgot-password': typeof ForgotPasswordRoute
   '/library': typeof LibraryRouteWithChildren
@@ -538,6 +563,7 @@ export interface FileRoutesById {
   '/start': typeof StartRoute
   '/terms': typeof TermsRoute
   '/ver1': typeof Ver1RouteWithChildren
+  '/welcome': typeof WelcomeRoute
   '/admin/analytics': typeof AdminAnalyticsRoute
   '/admin/conditions': typeof AdminConditionsRoute
   '/admin/content': typeof AdminContentRoute
@@ -548,6 +574,7 @@ export interface FileRoutesById {
   '/admin/orders': typeof AdminOrdersRoute
   '/admin/programs': typeof AdminProgramsRoute
   '/admin/recipe-library-leads': typeof AdminRecipeLibraryLeadsRoute
+  '/api/body-check-leads': typeof ApiBodyCheckLeadsRoute
   '/api/cloudflare-stream-webhook': typeof ApiCloudflareStreamWebhookRoute
   '/api/feedback': typeof ApiFeedbackRoute
   '/api/foot-check-leads': typeof ApiFootCheckLeadsRoute
@@ -591,6 +618,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/admin'
+    | '/body-check'
     | '/foot-check'
     | '/forgot-password'
     | '/library'
@@ -605,6 +633,7 @@ export interface FileRouteTypes {
     | '/start'
     | '/terms'
     | '/ver1'
+    | '/welcome'
     | '/admin/analytics'
     | '/admin/conditions'
     | '/admin/content'
@@ -615,6 +644,7 @@ export interface FileRouteTypes {
     | '/admin/orders'
     | '/admin/programs'
     | '/admin/recipe-library-leads'
+    | '/api/body-check-leads'
     | '/api/cloudflare-stream-webhook'
     | '/api/feedback'
     | '/api/foot-check-leads'
@@ -655,6 +685,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/about'
+    | '/body-check'
     | '/foot-check'
     | '/forgot-password'
     | '/library-access'
@@ -666,6 +697,7 @@ export interface FileRouteTypes {
     | '/signup'
     | '/start'
     | '/terms'
+    | '/welcome'
     | '/admin/analytics'
     | '/admin/conditions'
     | '/admin/content'
@@ -676,6 +708,7 @@ export interface FileRouteTypes {
     | '/admin/orders'
     | '/admin/programs'
     | '/admin/recipe-library-leads'
+    | '/api/body-check-leads'
     | '/api/cloudflare-stream-webhook'
     | '/api/feedback'
     | '/api/foot-check-leads'
@@ -717,6 +750,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/admin'
+    | '/body-check'
     | '/foot-check'
     | '/forgot-password'
     | '/library'
@@ -731,6 +765,7 @@ export interface FileRouteTypes {
     | '/start'
     | '/terms'
     | '/ver1'
+    | '/welcome'
     | '/admin/analytics'
     | '/admin/conditions'
     | '/admin/content'
@@ -741,6 +776,7 @@ export interface FileRouteTypes {
     | '/admin/orders'
     | '/admin/programs'
     | '/admin/recipe-library-leads'
+    | '/api/body-check-leads'
     | '/api/cloudflare-stream-webhook'
     | '/api/feedback'
     | '/api/foot-check-leads'
@@ -783,6 +819,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   AdminRoute: typeof AdminRouteWithChildren
+  BodyCheckRoute: typeof BodyCheckRoute
   FootCheckRoute: typeof FootCheckRoute
   ForgotPasswordRoute: typeof ForgotPasswordRoute
   LibraryRoute: typeof LibraryRouteWithChildren
@@ -797,6 +834,8 @@ export interface RootRouteChildren {
   StartRoute: typeof StartRoute
   TermsRoute: typeof TermsRoute
   Ver1Route: typeof Ver1RouteWithChildren
+  WelcomeRoute: typeof WelcomeRoute
+  ApiBodyCheckLeadsRoute: typeof ApiBodyCheckLeadsRoute
   ApiCloudflareStreamWebhookRoute: typeof ApiCloudflareStreamWebhookRoute
   ApiFeedbackRoute: typeof ApiFeedbackRoute
   ApiFootCheckLeadsRoute: typeof ApiFootCheckLeadsRoute
@@ -840,6 +879,13 @@ declare module '@tanstack/react-router' {
       path: '/admin'
       fullPath: '/admin'
       preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/body-check': {
+      id: '/body-check'
+      path: '/body-check'
+      fullPath: '/body-check'
+      preLoaderRoute: typeof BodyCheckRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/foot-check': {
@@ -940,6 +986,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof Ver1RouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/welcome': {
+      id: '/welcome'
+      path: '/welcome'
+      fullPath: '/welcome'
+      preLoaderRoute: typeof WelcomeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/admin/': {
       id: '/admin/'
       path: '/'
@@ -1016,6 +1069,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/admin/recipe-library-leads'
       preLoaderRoute: typeof AdminRecipeLibraryLeadsRouteImport
       parentRoute: typeof AdminRoute
+    }
+    '/api/body-check-leads': {
+      id: '/api/body-check-leads'
+      path: '/api/body-check-leads'
+      fullPath: '/api/body-check-leads'
+      preLoaderRoute: typeof ApiBodyCheckLeadsRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/api/cloudflare-stream-webhook': {
       id: '/api/cloudflare-stream-webhook'
@@ -1365,6 +1425,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   AdminRoute: AdminRouteWithChildren,
+  BodyCheckRoute: BodyCheckRoute,
   FootCheckRoute: FootCheckRoute,
   ForgotPasswordRoute: ForgotPasswordRoute,
   LibraryRoute: LibraryRouteWithChildren,
@@ -1379,6 +1440,8 @@ const rootRouteChildren: RootRouteChildren = {
   StartRoute: StartRoute,
   TermsRoute: TermsRoute,
   Ver1Route: Ver1RouteWithChildren,
+  WelcomeRoute: WelcomeRoute,
+  ApiBodyCheckLeadsRoute: ApiBodyCheckLeadsRoute,
   ApiCloudflareStreamWebhookRoute: ApiCloudflareStreamWebhookRoute,
   ApiFeedbackRoute: ApiFeedbackRoute,
   ApiFootCheckLeadsRoute: ApiFootCheckLeadsRoute,

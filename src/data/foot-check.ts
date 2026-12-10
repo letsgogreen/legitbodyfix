@@ -1,3 +1,5 @@
+import { programSalesHref } from "@/lib/program-sales-links";
+
 // Free foot self-check: the lead magnet for the foot & ankle funnel.
 // Educational sorting only: it never diagnoses and never invents personal scores.
 
@@ -164,15 +166,15 @@ export type FootPatternContent = {
 const ankleProgram = {
   title: "Ankle Sprain Rehabilitation",
   description: "A progressive session for ankle mobility, balance, stability, and strength.",
-  href: "/programs/ankle-recovery",
-  meta: "14 min · Intermediate · $14",
+  href: programSalesHref("ankle-recovery"),
+  meta: "11 min · Intermediate · Guided video",
 };
 
 export const bunionProgram = {
   title: "Bunion / Hallux Valgus Guide",
   description: "Practical guidance on toe mobility, foot control, and footwear decisions.",
-  href: "/programs/bunion-hallux-valgus-guide",
-  meta: "$19",
+  href: programSalesHref("bunion-hallux-valgus-guide"),
+  meta: "23 min · All levels · Guided video",
 };
 
 export const footPatterns: Record<FootPattern, FootPatternContent> = {

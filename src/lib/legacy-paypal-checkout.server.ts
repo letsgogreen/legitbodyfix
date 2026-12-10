@@ -64,5 +64,14 @@ export async function captureLegacyPayPalOrder(orderId: string) {
     }, { onConflict: "user_id,program_id" });
     if (entitlementError) throw new Error(entitlementError.message);
   }
-  return { completed: true, libraryUrl: "/library", email: payment.email };
+  // Unboxing: start the first-week email sequence. It never throws, so a failed email
+  // cannot undo a captured payment.
+  const { startPurchaseOnboarding } = await import("@/lib/onboarding-email.server");
+  await startPurchaseOnboarding({ orderId: order.id, email: payment.email, programSlug: match.product.programSlug });
+  return {
+    completed: true,
+    libraryUrl: "/library",
+    welcomeUrl: `/welcome?program=${encodeURIComponent(match.product.programSlug)}`,
+    email: payment.email,
+  };
 }
