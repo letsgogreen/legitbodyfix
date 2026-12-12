@@ -268,14 +268,25 @@ function Block({ block }: { block: RecipeContentBlock }) {
     if (!link) return null;
     return (
       <figure className="overflow-hidden border border-border bg-card">
-        <img src={link.href} alt={block.alt} loading="lazy" className="w-full object-contain" />
+        <div className="flex justify-center bg-white">
+          <img
+            src={link.href}
+            alt={block.alt}
+            loading="lazy"
+            className="h-auto max-h-[30rem] w-full object-contain"
+          />
+        </div>
         {block.caption || block.source ? (
-          <figcaption className="border-t border-border px-5 py-3 text-xs leading-5 text-muted-foreground">
-            {block.caption ? <Rich value={block.caption} /> : null}
+          <figcaption className="space-y-1.5 border-t border-border px-5 py-4 text-sm leading-6 text-foreground/80">
+            {block.caption ? (
+              <p>
+                <Rich value={block.caption} />
+              </p>
+            ) : null}
             {block.source ? (
-              <span className="ml-2 font-mono text-[9px] uppercase tracking-wider">
-                Source: {block.source}
-              </span>
+              <p className="text-xs leading-5 text-muted-foreground">
+                Image: <Rich value={block.source} />
+              </p>
             ) : null}
           </figcaption>
         ) : null}
